@@ -46,7 +46,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#focus">Research</a></li>
-    <li><a href="#library">Library</a></li>
+    <li><a href="#articles">Articles</a></li>
     <li><a href="#ventures">Ventures</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -132,10 +132,28 @@
 
 <div class="line-divider"></div>
 
+<section class="articles" id="articles">
+  <div class="articles-header reveal">
+    <div class="section-label reveal" data-num="04">Blogs &amp; Articles</div>
+    <h2 class="articles-title reveal">Ideas worth<br><em>keeping.</em></h2>
+    <p class="articles-intro reveal">Notes from the work: practical research, field observations, and clear thinking about building in East Africa.</p>
+  </div>
+  <div class="articles-grid" id="articles-grid">
+    <article class="article-card reveal">
+      <div class="article-meta"><span>Blog</span><span>24 Sep 2026</span></div>
+      <h3 class="article-title">Do You Really Need a Website for Your Business in Kenya?</h3>
+      <p class="article-excerpt">A plain-English guide for Kenyan founders covering website benefits, trade-offs, website versus social media, and a staged plan to start small and scale smart.</p>
+      <a class="article-link" href="/media/library/2026/09/do-you-need-a-website-kenya.md">Read article <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
 <section class="approach">
   <div class="approach-inner">
     <div>
-      <div class="section-label reveal" data-num="04">Our Approach</div>
+      <div class="section-label reveal" data-num="05">Our Approach</div>
       <h2 class="approach-title reveal">Thoughtful.<br><em>Deliberate.</em><br>Built to last.</h2>
     </div>
     <div class="approach-steps">
@@ -149,7 +167,7 @@
 
 <!-- Updated Team Section -->
 <section class="team" id="team">
-  <div class="section-label reveal" data-num="05">The Team</div>
+  <div class="section-label reveal" data-num="06">The Team</div>
   <h2 class="team-title reveal">Builders with conviction.</h2>
   <div class="team-grid">
 
@@ -183,47 +201,6 @@
 
   </div>
 </section>
-
-<section class="library" id="library">
-  <div class="library-intro reveal">
-    <div class="section-label" data-num="06">Research Library</div>
-    <h2 class="library-title">Put the work<br><em>somewhere lasting.</em></h2>
-    <p class="library-body">Upload field notes, working papers, and published research into the Korva Labs archive. Every submission is stored in the Django library for the team to review and manage.</p>
-    <div class="library-meta"><span class="status-dot live"></span>Accepted: PDF, DOC, DOCX, MD · 10 MB maximum</div>
-  </div>
-  <form class="library-upload reveal" id="library-upload" action="/api/documents/" method="post" enctype="multipart/form-data">
-    <div class="upload-heading">
-      <p class="form-title">Add a publication</p>
-      <span class="upload-mark">↗</span>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="document-title">Title</label>
-      <input class="form-input" id="document-title" name="title" type="text" placeholder="Working title or publication name" required />
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="document-category">Type</label>
-      <select class="form-select" id="document-category" name="category" required>
-        <option value="">Select one...</option>
-        <option value="Research">Research</option>
-        <option value="Blog">Blog</option>
-        <option value="Field Notes">Field notes</option>
-        <option value="Working Paper">Working paper</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="document-description">Short description</label>
-      <textarea class="form-textarea" id="document-description" name="description" placeholder="What is this work about?" required></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="document-file">File</label>
-      <input class="file-input" id="document-file" name="file" type="file" accept=".pdf,.doc,.docx,.md" required />
-    </div>
-    <button class="form-submit" type="submit">Upload to library</button>
-    <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
-  </form>
-</section>
-
-<div class="line-divider"></div>
 
 <section class="contact" id="contact">
   <div>
@@ -366,34 +343,31 @@
   }, { threshold: 0.2 });
   revealElements.forEach(el => revealObserver.observe(el));
 
-  const libraryUpload = document.querySelector('#library-upload');
-  const uploadStatus = document.querySelector('#upload-status');
-  if (libraryUpload && uploadStatus) {
-    libraryUpload.addEventListener('submit', async event => {
-      event.preventDefault();
-      const submitButton = libraryUpload.querySelector('.form-submit');
-      submitButton.disabled = true;
-      uploadStatus.textContent = 'Uploading...';
-      uploadStatus.className = 'upload-status is-busy';
+  const articlesGrid = document.querySelector('#articles-grid');
+  if (articlesGrid) {
+    const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    })[character]);
 
-      try {
-        const response = await fetch(libraryUpload.action, {
-          method: 'POST',
-          body: new FormData(libraryUpload),
-          headers: { Accept: 'application/json' }
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Upload failed.');
-        libraryUpload.reset();
-        uploadStatus.textContent = 'Uploaded. The publication is now in the library.';
-        uploadStatus.className = 'upload-status is-success';
-      } catch (error) {
-        uploadStatus.textContent = error.message || 'Upload failed. Please try again.';
-        uploadStatus.className = 'upload-status is-error';
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
+    fetch('/api/documents/', { headers: { Accept: 'application/json' } })
+      .then(response => response.ok ? response.json() : Promise.reject(new Error('Articles unavailable')))
+      .then(({ documents }) => {
+        const publishedArticles = documents.filter(document => document.category === 'Blog' || document.category === 'Research');
+        if (!publishedArticles.length) return;
+        articlesGrid.innerHTML = publishedArticles.map(document => `
+          <article class="article-card reveal is-visible">
+            <div class="article-meta"><span>${escapeHtml(document.category)}</span><span>${new Date(document.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
+            <h3 class="article-title">${escapeHtml(document.title)}</h3>
+            <p class="article-excerpt">${escapeHtml(document.description)}</p>
+            <a class="article-link" href="${escapeHtml(document.file)}">Read article <span aria-hidden="true">↗</span></a>
+          </article>
+        `).join('');
+      })
+      .catch(() => {});
   }
 
   console.log('%cKorva Labs%c command palette loaded.', 'color:#00d3ff;font-size:1.25rem;font-weight:700;', 'color:#cfd9e8;font-size:1rem;');
