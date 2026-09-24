@@ -143,7 +143,7 @@
       <div class="article-meta"><span>Blog</span><span>24 Sep 2026</span></div>
       <h3 class="article-title">Do You Really Need a Website for Your Business in Kenya?</h3>
       <p class="article-excerpt">A plain-English guide for Kenyan founders covering website benefits, trade-offs, website versus social media, and a staged plan to start small and scale smart.</p>
-      <a class="article-link" href="/media/library/2026/09/do-you-need-a-website-kenya.md">Read article <span aria-hidden="true">↗</span></a>
+      <a class="article-link" href="/blog/do-you-need-a-website-kenya/">Read article <span aria-hidden="true">→</span></a>
     </article>
   </div>
 </section>
@@ -363,7 +363,7 @@
             <div class="article-meta"><span>${escapeHtml(document.category)}</span><span>${new Date(document.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
             <h3 class="article-title">${escapeHtml(document.title)}</h3>
             <p class="article-excerpt">${escapeHtml(document.description)}</p>
-            <a class="article-link" href="${escapeHtml(document.file)}">Read article <span aria-hidden="true">↗</span></a>
+            <a class="article-link" href="${document.title === 'Do You Really Need a Website for Your Business in Kenya?' ? '/blog/do-you-need-a-website-kenya/' : escapeHtml(document.file)}">Read article <span aria-hidden="true">→</span></a>
           </article>
         `).join('');
       })
