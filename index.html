@@ -46,6 +46,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#focus">Research</a></li>
+    <li><a href="#library">Library</a></li>
     <li><a href="#ventures">Ventures</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -190,9 +191,50 @@
   </div>
 </section>
 
+<section class="library" id="library">
+  <div class="library-intro reveal">
+    <div class="section-label" data-num="06">Research Library</div>
+    <h2 class="library-title">Put the work<br><em>somewhere lasting.</em></h2>
+    <p class="library-body">Upload field notes, working papers, and published research into the Korva Labs archive. Every submission is stored in the Django library for the team to review and manage.</p>
+    <div class="library-meta"><span class="status-dot live"></span>Accepted: PDF, DOC, DOCX, MD · 10 MB maximum</div>
+  </div>
+  <form class="library-upload reveal" id="library-upload" action="/api/documents/" method="post" enctype="multipart/form-data">
+    <div class="upload-heading">
+      <p class="form-title">Add a publication</p>
+      <span class="upload-mark">↗</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="document-title">Title</label>
+      <input class="form-input" id="document-title" name="title" type="text" placeholder="Working title or publication name" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="document-category">Type</label>
+      <select class="form-select" id="document-category" name="category" required>
+        <option value="">Select one...</option>
+        <option value="Research">Research</option>
+        <option value="Blog">Blog</option>
+        <option value="Field Notes">Field notes</option>
+        <option value="Working Paper">Working paper</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="document-description">Short description</label>
+      <textarea class="form-textarea" id="document-description" name="description" placeholder="What is this work about?" required></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="document-file">File</label>
+      <input class="file-input" id="document-file" name="file" type="file" accept=".pdf,.doc,.docx,.md" required />
+    </div>
+    <button class="form-submit" type="submit">Upload to library</button>
+    <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<div class="line-divider"></div>
+
 <section class="contact" id="contact">
   <div>
-    <div class="section-label reveal" data-num="06">Get in Touch</div>
+    <div class="section-label reveal" data-num="07">Get in Touch</div>
     <h2 class="contact-title reveal">Let's build<br><em>something</em><br>that matters.</h2>
     <p class="contact-body reveal">Whether you are an investor, a collaborator, or someone who believes in what we are building - we want to hear from you.</p>
     <div class="contact-links">
@@ -330,6 +372,36 @@
     });
   }, { threshold: 0.2 });
   revealElements.forEach(el => revealObserver.observe(el));
+
+  const libraryUpload = document.querySelector('#library-upload');
+  const uploadStatus = document.querySelector('#upload-status');
+  if (libraryUpload && uploadStatus) {
+    libraryUpload.addEventListener('submit', async event => {
+      event.preventDefault();
+      const submitButton = libraryUpload.querySelector('.form-submit');
+      submitButton.disabled = true;
+      uploadStatus.textContent = 'Uploading...';
+      uploadStatus.className = 'upload-status is-busy';
+
+      try {
+        const response = await fetch(libraryUpload.action, {
+          method: 'POST',
+          body: new FormData(libraryUpload),
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Upload failed.');
+        libraryUpload.reset();
+        uploadStatus.textContent = 'Uploaded. The publication is now in the library.';
+        uploadStatus.className = 'upload-status is-success';
+      } catch (error) {
+        uploadStatus.textContent = error.message || 'Upload failed. Please try again.';
+        uploadStatus.className = 'upload-status is-error';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
 
   console.log('%cKorva Labs%c command palette loaded.', 'color:#00d3ff;font-size:1.25rem;font-weight:700;', 'color:#cfd9e8;font-size:1rem;');
 
