@@ -483,7 +483,11 @@ footer {
   padding-bottom: 1.75rem;
 }
 
-@media (min-width: 901px) and (max-width: 1200px) {
+@media (min-width: 901px) {
+  nav {
+    position: relative;
+  }
+
   .about,
   .focus,
   .ventures,
@@ -496,12 +500,29 @@ footer {
   .product-contact,
   .content-index-grid,
   footer {
-    padding-top: 3.25rem;
-    padding-bottom: 3.25rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
   }
 
-  .hero {
-    min-height: 520px;
-    padding-top: 3.5rem;
+  .focus-header,
+  .articles-header,
+  .knowledge-header,
+  .team-title,
+  .ventures-title {
+    margin-bottom: 2.25rem;
+  }
+
+  .line-divider {
+    display: none;
+  }
+
+  .step {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .venture-row {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
   }
 }
