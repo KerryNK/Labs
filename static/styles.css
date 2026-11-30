@@ -1082,11 +1082,26 @@ footer {
 }
 
 /* Desktop section containers: keep backgrounds full bleed and content aligned. */
+.nav-approach { display: none; }
+
 @media (max-width: 1023px) {
   .section-container { display: contents; }
 }
 
 @media (min-width: 1024px) {
+  nav {
+    position: sticky !important;
+    top: 0;
+  }
+
+  .nav-approach { display: block; }
+
+  #about,
+  #approach,
+  #contact {
+    scroll-margin-top: 88px;
+  }
+
   .section-container {
     width: min(1160px, calc(100% - 4rem));
     margin-left: auto;

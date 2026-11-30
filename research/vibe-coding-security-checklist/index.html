@@ -23,7 +23,7 @@
   <nav aria-label="Main navigation">
     <a class="nav-logo" href="{% url 'home' %}" aria-label="Kōrva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Kōrva Labs" /></a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="nav-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'research' %}" aria-current="page">Research</a></li><li><a href="{% url 'articles' %}">Articles</a></li><li><a href="{% url 'products' %}">Products</a></li><li><a href="{% url 'home' %}#team">Team</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
+    <ul class="nav-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#about">About</a></li><li class="nav-approach"><a href="{% url 'home' %}#approach">Our Approach</a></li><li><a href="{% url 'research' %}" aria-current="page">Research</a></li><li><a href="{% url 'articles' %}">Articles</a></li><li><a href="{% url 'products' %}">Products</a></li><li><a href="{% url 'home' %}#team">Team</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
   </nav>
 
   <header class="article-hero">
