@@ -33,6 +33,7 @@
 
   <main>
     <section class="products-hero">
+      <div class="section-container products-hero-container">
       <div class="section-label reveal" data-num="P">Korva Labs Products</div>
       <h1 class="products-title reveal">Practical products.<br><em>Built for real work.</em></h1>
       <p class="products-intro reveal">Explore the software we are building for organisations and teams. More Korva Labs products are in development.</p>
@@ -40,8 +41,10 @@
         <a class="btn-primary btn-magnetic" href="#available-products">Explore products</a>
         <a class="btn-ghost btn-magnetic" href="{% url 'home' %}#contact">Get product updates</a>
       </div>
+      </div>
     </section>
     <section class="products-grid-section" id="available-products">
+      <div class="section-container">
       <div class="section-label reveal" data-num="01">Available product</div>
       <div class="product-grid">
         <article class="product-card reveal">
@@ -53,10 +56,12 @@
           <div class="product-actions"><a class="btn-primary" href="{% url 'kenyaworks' %}">Explore KenyaWorks</a></div>
         </article>
       </div>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="section-container footer-container">
     <div>
       <div class="footer-brand">
         <img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs">
@@ -65,6 +70,7 @@
     </div>
     <div class="footer-right">
       <div class="footer-copy">Korva Labs © 2026 | <a href="{% url 'terms' %}">Terms &amp; Conditions</a> | <a href="{% url 'privacy_policy' %}">Privacy Policy</a></div>
+    </div>
     </div>
   </footer>
   <script src="{% static 'main.js' %}" defer></script>

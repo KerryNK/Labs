@@ -57,6 +57,7 @@
   <div class="hero-logo-mark">
     <img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="" aria-hidden="true" />
   </div>
+  <div class="section-container hero-container">
   <div class="hero-content">
     <div class="hero-eyebrow">Korva Labs <span aria-hidden="true">·</span> Nairobi, Kenya </div>
     <h1 class="hero-headline">
@@ -71,8 +72,10 @@
       <a href="#contact" class="btn-ghost btn-magnetic">Work with us</a>
     </div>
   </div>
+  </div>
 </section>
 <section class="about" id="about">
+  <div class="section-container about-container">
   <div class="about-sticky">
     <div class="section-label reveal" data-num="01">About Korva Labs</div>
     <h2 class="about-title reveal">Where rigour meets creative risk.</h2>
@@ -83,11 +86,13 @@
     <p class="about-body reveal">We work with real partners and real needs, translating local context into tools that can be used today. Our work is shaped by how people live and how organisations actually operate.</p>
     <p class="about-body reveal">Every project is tied to a venture or a partner. We move from grounded inquiry into products that can be adopted, improved, and sustained over time.</p>
   </div>
+  </div>
 </section>
 
 <div class="line-divider"></div>
 
 <section class="focus" id="focus">
+  <div class="section-container">
   <div class="focus-header reveal">
     <div class="section-label reveal" data-num="02">Research &amp; Focus</div>
     <h2 class="focus-title reveal">Three domains.<br>Infinite intersections.</h2>
@@ -118,11 +123,13 @@
       <p class="focus-desc">Designing the plumbing that organisations need to operate with clarity. We shape the systems that help institutions capture, share, and act on information so they can work more consistently.</p>
     </div>
   </div>
+  </div>
 </section>
 
 <div class="line-divider"></div>
 
 <section class="knowledge-index" id="knowledge">
+  <div class="section-container">
   <div class="knowledge-header reveal">
     <div class="section-label reveal" data-num="04">Ideas &amp; Research</div>
     <h2 class="knowledge-title reveal">Read with purpose.</h2>
@@ -141,11 +148,13 @@
       <a class="article-link" href="{% url 'research' %}">Browse research <span aria-hidden="true">→</span></a>
     </article>
   </div>
+  </div>
 </section>
 
 <div class="line-divider"></div>
 
 <section class="approach">
+  <div class="section-container">
   <div class="approach-inner">
     <div>
       <div class="section-label reveal" data-num="06">Our Approach</div>
@@ -158,10 +167,12 @@
       <div class="step"><div class="step-num">IV</div><div><div class="step-name">Hold the long view</div><p class="step-desc">Our timelines are measured in years, not quarters. We invest in infrastructure that compounds, in capability, in trust, and in community.</p></div></div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- Updated Team Section -->
 <section class="team" id="team">
+  <div class="section-container">
   <div class="section-label reveal" data-num="07">The Team</div>
   <h2 class="team-title reveal">Builders with conviction.</h2>
   <div class="team-grid">
@@ -195,9 +206,11 @@
     </div>
 
   </div>
+  </div>
 </section>
 
 <section class="contact" id="contact">
+  <div class="section-container contact-container">
   <div>
     <div class="section-label reveal" data-num="08">Get in Touch</div>
     <h2 class="contact-title reveal">Let's build<br><em>something</em><br>that matters.</h2>
@@ -261,9 +274,11 @@
       <button type="submit" class="form-submit">Send message</button>
     </form>
   </div>
+  </div>
 </section>
 
-<footer>
+<footer class="site-footer">
+  <div class="section-container footer-container">
   <div>
     <div class="footer-brand">
       <img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs" />
@@ -272,6 +287,7 @@
   </div>
   <div class="footer-right">
     <div class="footer-copy">Korva Labs © 2026  |  <a href="{% url 'terms' %}">Terms &amp; Conditions</a>  |  <a href="{% url 'privacy_policy' %}">Privacy Policy</a></div>
+  </div>
   </div>
 </footer>
 

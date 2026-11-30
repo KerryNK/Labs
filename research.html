@@ -29,24 +29,30 @@
 
   <main>
     <section class="content-index-hero">
+      <div class="section-container">
       <div class="section-label reveal" data-num="02">Research</div>
       <h1 class="content-index-title reveal">Applied questions.<br><em>Useful answers.</em></h1>
       <p class="content-index-intro reveal">Research briefs, security guidance, and focused investigations from Korva Labs.</p>
+      </div>
     </section>
 
     <section class="content-index-grid" aria-label="Research papers">
+      <div class="section-container content-index-container">
       <article class="article-card reveal">
         <div class="article-meta"><span>Research</span><span>30 Nov 2026</span></div>
         <h2 class="article-title">The Vibe-Coding Pre-Flight Checklist</h2>
         <p class="article-excerpt">A founder-ready guide to security, operational readiness, and technical debt when building products with AI-assisted development.</p>
         <a class="article-link" href="{% url 'vibe_coding_checklist' %}">Read research brief <span aria-hidden="true">→</span></a>
       </article>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="section-container footer-container">
     <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs"></div><div class="footer-tagline">The Research &amp; Development arm of Korva Corp · Nairobi, Kenya</div></div>
     <div class="footer-right"><div class="footer-copy">Korva Labs © 2026 | <a href="{% url 'terms' %}">Terms &amp; Conditions</a> | <a href="{% url 'privacy_policy' %}">Privacy Policy</a></div></div>
+    </div>
   </footer>
   <script src="{% static 'main.js' %}" defer></script>
 </body>
