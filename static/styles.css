@@ -468,8 +468,8 @@ nav { max-height: none; }
   .nav-links { gap: 2rem; }
 
   .hero {
-    min-height: 560px;
-    padding: 5rem 3rem 2.5rem;
+    min-height: 520px;
+    padding: 4.5rem 3rem 1.5rem;
   }
 
   .about,
@@ -483,23 +483,45 @@ nav { max-height: none; }
   .product-contact,
   .knowledge-index,
   footer {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
   }
 
-  .about,
-  .approach-inner,
-  .contact,
-  .product-overview,
-  .product-contact {
-    gap: 3.5rem;
-  }
-
+  .section-label,
   .focus-header,
   .articles-header,
   .team-title,
   .ventures-title,
   .knowledge-header {
-    margin-bottom: 3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .line-divider { display: none; }
+}
+@media (min-width: 901px) {
+  .about,
+  .focus,
+  .ventures,
+  .approach,
+  .team,
+  .articles,
+  .contact,
+  .knowledge-index,
+  .content-index-grid,
+  .product-overview,
+  .product-contact,
+  footer {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .step {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .venture-row {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
   }
 }
