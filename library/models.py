@@ -24,3 +24,27 @@ class Document(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Inquiry(models.Model):
+    INQUIRY_TYPE_CHOICES = [
+        ('launch', 'Product launch updates'),
+        ('demo', 'Demo request'),
+        ('partnership', 'Partnership'),
+        ('media', 'Media / press'),
+        ('general', 'General inquiry'),
+    ]
+
+    full_name = models.CharField(max_length=120)
+    email = models.EmailField(max_length=254)
+    organisation = models.CharField(max_length=160, blank=True)
+    inquiry_type = models.CharField(max_length=30, choices=INQUIRY_TYPE_CHOICES)
+    message = models.TextField()
+    referral_source = models.CharField(max_length=160, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.full_name}: {self.inquiry_type}'

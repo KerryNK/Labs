@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles | Korva Labs</title>
+  <meta name="description" content="Articles and practical guides from Korva Labs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <nav>
+    <a class="nav-logo" href="{% url 'home' %}" aria-label="Korva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs"></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'home' %}#about">About</a></li>
+      <li><a href="{% url 'research' %}">Research</a></li>
+      <li><a href="{% url 'articles' %}" aria-current="page">Articles</a></li>
+      <li><a href="{% url 'products' %}">Products</a></li>
+      <li><a href="{% url 'home' %}#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="content-index-hero">
+      <div class="section-label reveal" data-num="04">Articles</div>
+      <h1 class="content-index-title reveal">Ideas worth <em>keeping.</em></h1>
+      <p class="content-index-intro reveal">Practical guides and field observations for building businesses and organisations in East Africa.</p>
+    </section>
+
+    <section class="content-index-grid" aria-label="Articles">
+      <article class="article-card reveal">
+        <div class="article-meta"><span>Blog</span><span>24 Sep 2026</span></div>
+        <h2 class="article-title">Do You Really Need a Website for Your Business in Kenya?</h2>
+        <p class="article-excerpt">A plain-English guide covering website benefits, trade-offs, social media, and a staged plan to start small and scale smart.</p>
+        <a class="article-link" href="{% url 'website_article' %}">Read article <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs"></div><div class="footer-tagline">The Research &amp; Development arm of Korva Corp · Nairobi, Kenya</div></div>
+    <div class="footer-right"><div class="footer-copy">Korva Labs © 2026 | <a href="{% url 'terms' %}">Terms &amp; Conditions</a> | <a href="{% url 'privacy_policy' %}">Privacy Policy</a></div></div>
+  </footer>
+  <script src="{% static 'main.js' %}" defer></script>
+</body>
+</html>

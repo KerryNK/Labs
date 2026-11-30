@@ -24,6 +24,9 @@ urlpatterns = [
     ),
     path('admin/', admin.site.urls),
     path('api/documents/', include('library.urls')),
+    path('products/', TemplateView.as_view(template_name='products.html'), name='products'),
+    path('articles/', TemplateView.as_view(template_name='articles.html'), name='articles'),
+    path('research/', TemplateView.as_view(template_name='research.html'), name='research'),
 ]
 
 handler404 = 'korva_backend.views.page_not_found'

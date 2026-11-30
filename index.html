@@ -34,7 +34,7 @@
 <div class="custom-cursor" aria-hidden="true"></div>
 
 <nav>
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="{% url 'home' %}" aria-label="Korva Labs home">
     <img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs" />
   </a>
   <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
@@ -45,10 +45,10 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#focus">Research</a></li>
-    <li><a href="#articles">Articles</a></li>
-    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="{% url 'articles' %}">Articles</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="{% url 'products' %}">Products</a></li>
   </ul>
 </nav>
 
@@ -57,13 +57,13 @@
     <img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="" aria-hidden="true" />
   </div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Korva Labs - Nairobi, Kenya </div>
+    <div class="hero-eyebrow">Korva Labs <span aria-hidden="true">·</span> Nairobi, Kenya </div>
     <h1 class="hero-headline">
       Research &amp;<br>
       <em>execution</em><br>
       at the frontier.
     </h1>
-    <p class="hero-sub">Korva Labs is the research and product development arm of Korva Corp. We explore what's possible, then build digital tools that solve real operational problems efficiently, sustainably, and for the markets we actually work in. <br> We build technology, tools, and ideas that matter - designed for East Africa, relevant to the world.
+    <p class="hero-sub">Korva Labs is the research and product development arm of Korva Corp. We explore what's possible, then build digital tools that solve real operational problems efficiently, sustainably, and for the markets we actually work in. <br> We build technology, tools, and ideas that matter, designed for East Africa and relevant to the world.
     </p>
     <div class="hero-actions">
       <a href="#focus" class="btn-primary btn-magnetic">Explore our work</a>
@@ -75,7 +75,7 @@
   <div class="about-sticky">
     <div class="section-label reveal" data-num="01">About Korva Labs</div>
     <h2 class="about-title reveal">Where rigour meets creative risk.</h2>
-    <blockquote class="about-accent reveal">"We are not building for the moment - we are building for the generation."</blockquote>
+    <blockquote class="about-accent reveal">"We are not building for the moment. We are building for the generation."</blockquote>
   </div>
   <div>
     <p class="about-body reveal">Korva Labs is the practice inside Korva Corp that builds practical products for East Africa. We design and ship solutions from Nairobi that support housing, community platforms, and organisational systems.</p>
@@ -119,47 +119,26 @@
   </div>
 </section>
 
-<section class="ventures" id="ventures">
-  <div class="section-label reveal" data-num="03">Active Ventures</div>
-  <h2 class="ventures-title reveal">Apps in motion.</h2>
-  <div class="ventures-list">
-    <div class="venture-row reveal"> <div class="venture-index">01</div><div class="venture-name">HouseLink</div><div class="venture-tag">Property · Ledger Infrastructure</div><div class="venture-status"><span class="status-dot dev"></span>In Development</div></div>
-    <div class="venture-row reveal"> <div class="venture-index">02</div><div class="venture-name">KenyaWorks</div><div class="venture-tag">Ecosystem · Community Platform</div><div class="venture-status"><span class="status-dot live"></span>Live</div></div>
-    <div class="venture-row reveal"> <div class="venture-index">03</div><div class="venture-name">Nourish</div><div class="venture-tag">Lifestyle · Recipe Application</div><div class="venture-status"><span class="status-dot dev"></span>In Development</div></div>
-  </div>
-</section>
-
 <div class="line-divider"></div>
 
-<section class="articles" id="articles">
-  <div class="articles-header reveal">
-    <div class="section-label reveal" data-num="04">Blogs &amp; Articles</div>
-    <h2 class="articles-title reveal">Ideas worth<br><em>keeping.</em></h2>
-    <p class="articles-intro reveal">Practical guides, field observations, and focused research on building in East Africa and beyond.</p>
+<section class="knowledge-index" id="knowledge">
+  <div class="knowledge-header reveal">
+    <div class="section-label reveal" data-num="04">Ideas &amp; Research</div>
+    <h2 class="knowledge-title reveal">Read with purpose.</h2>
   </div>
-
-  <div class="article-group reveal">
-    <h3 class="article-group-title">Blogs &amp; Articles</h3>
-    <div class="articles-grid" id="articles-grid">
-      <article class="article-card reveal">
-        <div class="article-meta"><span>Blog</span><span>24 Sep 2026</span></div>
-        <h3 class="article-title">Do You Really Need a Website for Your Business in Kenya?</h3>
-        <p class="article-excerpt">A plain-English guide for Kenyan founders covering website benefits, trade-offs, website versus social media, and a staged plan to start small and scale smart.</p>
-        <a class="article-link" href="/blog/do-you-need-a-website-kenya/">Read article <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </div>
-
-  <div class="article-group reveal">
-    <h3 class="article-group-title">Research Briefs</h3>
-    <div class="articles-grid" id="research-articles-grid">
-      <article class="article-card reveal">
-        <div class="article-meta"><span>Research</span><span>30 Nov 2026</span></div>
-        <h3 class="article-title">The Vibe-Coding Pre-Flight Checklist</h3>
-        <p class="article-excerpt">A founder-ready guide to security, operational readiness, and technical debt when building products with AI-assisted development.</p>
-        <a class="article-link" href="{% url 'vibe_coding_checklist' %}">Read research brief <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
+  <div class="knowledge-grid">
+    <article class="knowledge-card reveal">
+      <p class="knowledge-type">Articles</p>
+      <h3>Practical guides and field observations</h3>
+      <p>Clear writing on business, websites, products, and building in East Africa.</p>
+      <a class="article-link" href="{% url 'articles' %}">Browse articles <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="knowledge-card reveal">
+      <p class="knowledge-type">Research</p>
+      <h3>Briefs, investigations, and working notes</h3>
+      <p>Focused analysis on product security, operations, and technical decisions.</p>
+      <a class="article-link" href="{% url 'research' %}">Browse research <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
@@ -172,10 +151,10 @@
       <h2 class="approach-title reveal">Thoughtful.<br><em>Deliberate.</em><br>Built to last.</h2>
     </div>
     <div class="approach-steps">
-      <div class="step"><div class="step-num">I</div><div><div class="step-name">Understand the context deeply</div><p class="step-desc">We begin with the ecosystem - not the problem statement. East Africa has specific textures, constraints, and opportunities that inform every design decision we make.</p></div></div>
+      <div class="step"><div class="step-num">I</div><div><div class="step-name">Understand the context deeply</div><p class="step-desc">We begin with the ecosystem, not the problem statement. East Africa has specific textures, constraints, and opportunities that inform every design decision we make.</p></div></div>
       <div class="step"><div class="step-num">II</div><div><div class="step-name">Research before we build</div><p class="step-desc">Every venture begins with real conversations, tests, and simple experiments before we commit to a direction.</p></div></div>
       <div class="step"><div class="step-num">III</div><div><div class="step-name">Ship with intent</div><p class="step-desc">We move from early validation into products that can be used by actual customers and partners from day one.</p></div></div>
-      <div class="step"><div class="step-num">IV</div><div><div class="step-name">Hold the long view</div><p class="step-desc">Our timelines are measured in years, not quarters. We invest in infrastructure that compounds - in capability, in trust, and in community.</p></div></div>
+      <div class="step"><div class="step-num">IV</div><div><div class="step-name">Hold the long view</div><p class="step-desc">Our timelines are measured in years, not quarters. We invest in infrastructure that compounds, in capability, in trust, and in community.</p></div></div>
     </div>
   </div>
 </section>
@@ -197,7 +176,7 @@
       <div class="team-avatar"><div class="team-avatar-inner">K·N</div><div class="team-avatar-line"></div></div>
       <div class="team-role">Co-Founder &amp; CPO</div>
       <div class="team-name">Kerry Namayan</div>
-      <p class="team-bio">Co-Founder and Chief Product Officer. Architecting the product ecosystem, driving technical execution, and leading creative design intelligence across all Korva Labs ventures.</p>
+      <p class="team-bio">Co-Founder and Chief Product Officer. Leads product strategy and research, translating market insights into clear product direction, user experiences, technical execution, and creative design intelligence across Korva Labs.</p>
     </div>
 
     <div class="team-card reveal">
@@ -211,7 +190,7 @@
       <div class="team-avatar"><div class="team-avatar-inner">M·A</div><div class="team-avatar-line"></div></div>
       <div class="team-role">QA Tester</div>
       <div class="team-name">Mike Allan</div>
-      <p class="team-bio">Ensures product quality and reliability across Korva Labs builds - testing interfaces, flows, and edge cases before anything ships to users.</p>
+      <p class="team-bio">Ensures product quality and reliability across Korva Labs builds, testing interfaces, flows, and edge cases before anything ships to users.</p>
     </div>
 
   </div>
@@ -221,9 +200,9 @@
   <div>
     <div class="section-label reveal" data-num="08">Get in Touch</div>
     <h2 class="contact-title reveal">Let's build<br><em>something</em><br>that matters.</h2>
-    <p class="contact-body reveal">Whether you are an investor, a collaborator, or someone who believes in what we are building - we want to hear from you.</p>
+    <p class="contact-body reveal">Whether you are an investor, a collaborator, or someone who believes in what we are building, we want to hear from you.</p>
     <div class="contact-links">
-      <a href="https://korvacorp.lovable.app" class="contact-link">
+      <a href="https://korvacorp.vercel.app" class="contact-link">
         <span class="contact-link-label">Web</span>Korva Corp website
       </a>
       <a href="mailto:kkcorp524@gmail.com" class="contact-link">
@@ -252,16 +231,25 @@
       </div>
       
       <div class="form-group">
-        <label class="form-label">I am reaching out as</label>
-        <select name="role" class="form-select" required>
+        <label class="form-label">Organisation or company <span>(optional)</span></label>
+        <input type="text" name="organisation" class="form-input" placeholder="Organisation name" maxlength="160" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Inquiry type</label>
+        <select name="inquiry_type" class="form-select" required>
           <option value="">Select one...</option>
-          <option value="Investor">An investor</option>
-          <option value="Collaborator">A potential collaborator</option>
-          <option value="Client">A prospective client</option>
-          <option value="Talent">A talent / researcher</option>
-          <option value="Media">Press / media</option>
-          <option value="Other">Other</option>
+          <option value="launch">Product launch updates</option>
+          <option value="demo">Demo request</option>
+          <option value="partnership">Partnership</option>
+          <option value="media">Media / press</option>
+          <option value="general">General inquiry</option>
         </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">How did you hear about us? <span>(optional)</span></label>
+        <input type="text" name="referral_source" class="form-input" placeholder="Referral, search, event, social media..." maxlength="160" />
       </div>
       
       <div class="form-group">
@@ -286,121 +274,6 @@
   </div>
 </footer>
 
-<script>
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (!href || href === '#') {
-        return;
-      }
-      const t = document.querySelector(href);
-      if (t) {
-        e.preventDefault();
-        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      if (navLinks && navLinks.classList.contains('is-open') && window.innerWidth <= 900) {
-        navLinks.classList.remove('is-open');
-        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
-  const magneticButtons = document.querySelectorAll('.btn-magnetic');
-  magneticButtons.forEach(button => {
-    const container = button.closest('.hero-actions');
-    if (!container) return;
-    container.addEventListener('pointermove', e => {
-      const rect = container.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      button.style.transform = `translate(${x * 12px}, ${y * 10px)`;
-    });
-    container.addEventListener('pointerleave', () => {
-      button.style.transform = 'translate(0, 0)';
-    });
-  });
-
-  const customCursor = document.querySelector('.custom-cursor');
-  const hoverTargets = document.querySelectorAll('a, button, .team-card, .venture-row, .contact-link, .btn-primary, .btn-ghost, .nav-toggle');
-
-  if (customCursor) {
-    document.addEventListener('pointermove', e => {
-      customCursor.style.left = `${e.clientX}px`;
-      customCursor.style.top = `${e.clientY}px`;
-    });
-
-    hoverTargets.forEach(target => {
-      target.addEventListener('pointerenter', () => customCursor.classList.add('cursor-hover'));
-      target.addEventListener('pointerleave', () => customCursor.classList.remove('cursor-hover'));
-    });
-  }
-
-  const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  const articlesGrid = document.querySelector('#articles-grid');
-  const researchArticlesGrid = document.querySelector('#research-articles-grid');
-  if (articlesGrid || researchArticlesGrid) {
-    const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      "'": '&#39;',
-      '"': '&quot;'
-    })[character]);
-
-    fetch('/api/documents/', { headers: { Accept: 'application/json' } })
-      .then(response => response.ok ? response.json() : Promise.reject(new Error('Articles unavailable')))
-      .then(({ documents }) => {
-        const renderCards = publishedArticles => publishedArticles.map(document => {
-          const articleUrl = document.title === 'Do You Really Need a Website for Your Business in Kenya?'
-            ? '/blog/do-you-need-a-website-kenya/'
-            : document.title === 'The Vibe-Coding Pre-Flight Checklist'
-              ? "{% url 'vibe_coding_checklist' %}"
-              : document.file;
-          return `
-          <article class="article-card reveal is-visible">
-            <div class="article-meta"><span>${escapeHtml(document.category)}</span><span>${new Date(document.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
-            <h3 class="article-title">${escapeHtml(document.title)}</h3>
-            <p class="article-excerpt">${escapeHtml(document.description)}</p>
-            <a class="article-link" href="${escapeHtml(articleUrl)}">${document.category === 'Research' ? 'Read research brief' : 'Read article'} <span aria-hidden="true">→</span></a>
-          </article>
-        `;
-        }).join('');
-
-        const blogArticles = documents.filter(document => document.category === 'Blog');
-        const researchArticles = documents.filter(document => document.category === 'Research');
-        const additionalResearch = researchArticles.filter(
-          document => document.title !== 'The Vibe-Coding Pre-Flight Checklist'
-        );
-        if (articlesGrid && blogArticles.length) articlesGrid.innerHTML = renderCards(blogArticles);
-        if (researchArticlesGrid && additionalResearch.length) {
-          researchArticlesGrid.insertAdjacentHTML('beforeend', renderCards(additionalResearch));
-        }
-      })
-      .catch(() => {});
-  }
-
-  console.log('%cKorva Labs%c command palette loaded.', 'color:#00d3ff;font-size:1.25rem;font-weight:700;', 'color:#cfd9e8;font-size:1rem;');
-
-</script>
+<script src="{% static 'main.js' %}" defer></script>
 </body>
 </html>
