@@ -317,12 +317,21 @@ footer { background: var(--bg); padding: 4rem; display: grid; grid-template-colu
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 1200px) {
-  .about, .approach-inner, .contact { grid-template-columns: 1fr; gap: 3rem; }
-  .about-sticky { position: static; }
+  .about {
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr);
+    gap: 3.5rem;
+  }
+  .approach-inner,
+  .contact,
+  .product-contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+  .about-sticky { position: sticky; top: 7rem; }
   .hero-logo-mark { width: 240px; height: 240px; opacity: 0.12; }
   .hero { padding: 8rem 3rem 3rem; }
   .stats-bar { padding: 2rem 3rem; }
-  .product-overview { grid-template-columns: 1fr; gap: 3rem; }
+  .product-overview { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.6fr); gap: 3.5rem; }
 }
 @media (max-width: 900px) {
   nav { padding: 1rem 1.5rem; align-items: center; }
@@ -441,3 +450,43 @@ nav { max-height: none; }
 .hero, .about, .focus, .knowledge-index, .approach, .team, .contact, .products-hero, .product-hero, .product-overview, .product-contact, .content-index-hero, footer { width: 100%; }
 .product-hero-actions,
 .hero-actions { max-width: 100%; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  nav { padding-inline: 3rem; }
+  .nav-links { gap: 2rem; }
+
+  .hero {
+    min-height: 560px;
+    padding: 7rem 3rem 2.5rem;
+  }
+
+  .about,
+  .focus,
+  .ventures,
+  .approach,
+  .team,
+  .articles,
+  .contact,
+  .product-overview,
+  .product-contact,
+  .knowledge-index,
+  footer {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .about,
+  .approach-inner,
+  .contact,
+  .product-overview,
+  .product-contact {
+    gap: 3.5rem;
+  }
+
+  .focus-header,
+  .articles-header,
+  .team-title,
+  .ventures-title,
+  .knowledge-header {
+    margin-bottom: 3rem;
+  }
+}
