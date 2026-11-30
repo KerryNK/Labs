@@ -54,7 +54,7 @@ body {
   transform: translateY(0);
 }
 nav {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   right: 0;
@@ -347,129 +347,14 @@ footer { background: var(--bg); padding: 4rem; display: grid; grid-template-colu
   .product-overview { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.6fr); gap: 3.5rem; }
 }
 @media (max-width: 900px) {
-  nav { padding: 1rem 1.5rem; align-items: center; }
-  .nav-toggle { display: flex; }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 1.5rem;
-    right: 1.5rem;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem 1rem 1.25rem;
-    background: rgba(26,31,38,0.98);
-    border: 0.5px solid var(--border);
+  nav {
+    position: relative;
+    height: 64px;
   }
-  .nav-links.is-open { display: flex; }
-  .hero { padding: 7rem 1.5rem 3rem; }
-  .hero-actions { flex-wrap: wrap; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-  .focus-grid { grid-template-columns: 1fr; }
-  .venture-row { grid-template-columns: 40px 1fr; gap: 0.75rem 1rem; }
-  .venture-tag, .venture-status { grid-column: 2 / 3; justify-self: start; }
-  .venture-status { margin-top: -0.25rem; }
-  .team, .about, .focus, .ventures, .articles, .approach, .contact, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .contact-form-side { padding: 2rem; }
-  footer { grid-template-columns: 1fr; }
-  .footer-right { align-items: flex-start; }
-  .blog-page .nav-links { background: rgba(241, 238, 231, 0.98); border-color: rgba(32, 39, 45, 0.15); }
-  .article-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .article-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-  .article-aside { position: static; padding-bottom: 2rem; border-bottom: 1px solid rgba(32, 39, 45, 0.14); }
-  .knowledge-index,
-  .content-index-grid { padding: 5rem 1.5rem; }
-  .knowledge-grid { grid-template-columns: 1fr; }
-  .content-index-hero { min-height: 500px; padding: 7rem 1.5rem 3.5rem; }
-  .content-index-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-  body { font-size: 16px; }
-  nav { padding: 0.9rem 1rem; }
-  .nav-logo-text { font-size: 11px; }
-  .nav-links { left: 1rem; right: 1rem; gap: 0.75rem; }
-  .nav-links a { font-size: 9px; }
-  .hero { min-height: auto; padding: 6rem 1rem 2.5rem; }
-  .hero-eyebrow { margin-bottom: 1.25rem; font-size: 10px; }
-  .hero-headline { font-size: clamp(2.4rem, 10vw, 3.2rem); margin-bottom: 1.5rem; }
-  .hero-sub { font-size: 1rem; margin-bottom: 2rem; }
-  .hero-logo-mark { display: none; }
-  .stats-bar { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1rem; }
-  .stat { border-left: none; padding-left: 0; }
-  .about, .focus, .ventures, .articles, .approach, .team, .contact, footer { padding: 4rem 1rem; }
-  .articles-header { grid-template-columns: 1fr; gap: 1.5rem; }
-  .articles-grid { grid-template-columns: 1fr; }
-  .article-card { min-height: 280px; padding: 1.5rem; }
-  .about-title, .focus-title, .ventures-title, .approach-title, .team-title, .contact-title { font-size: 2.1rem; }
-  .venture-row { grid-template-columns: 1fr; padding: 1.5rem 0; }
-  .venture-index { margin-bottom: 0.2rem; }
-  .venture-tag, .venture-status { grid-column: auto; }
-  .contact-links { gap: 0.25rem; }
-  .contact-link { flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1rem 0; }
-  .contact-link-label { width: auto; }
-  .contact-form-side { padding: 1.25rem; }
-  .form-submit { padding: 0.9rem 1.5rem; }
-  .footer-links { flex-wrap: wrap; gap: 1rem; }
-  .article-hero { padding: 7.5rem 1rem 3.5rem; }
-  .article-heading { font-size: clamp(2.65rem, 13vw, 4rem); }
-  .article-deck { font-size: 1.08rem; }
-  .article-layout { width: calc(100% - 2rem); padding: 3rem 0 5rem; }
-  .article-body { font-size: 1.05rem; line-height: 1.75; }
-  .article-body > p:first-child { font-size: 1.2rem; }
-  .article-body h2 { font-size: 1.9rem; }
-  .article-callout, .article-cta { padding: 1.5rem; }
-}
-
-/* Separate Articles and Research sections */
-.knowledge-index,
-.content-index-grid { padding: 8rem 4rem; }
-.knowledge-header { display: grid; grid-template-columns: 1fr; margin-bottom: 4rem; }
-.knowledge-title,
-.content-index-title { color: var(--text); font-weight: 300; line-height: 1.1; }
-.knowledge-title { font-size: 3rem; }
-.knowledge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; background: var(--border); }
-.knowledge-card { min-height: 360px; display: flex; flex-direction: column; padding: 3rem; background: var(--bg-card); border: 0.5px solid var(--border-sub); border-top: 2px solid transparent; transition: background 0.15s ease, border-color 0.15s ease; }
-.knowledge-card:hover { background: var(--bg-light); border-top-color: var(--cyan); }
-.knowledge-type { margin-bottom: 2.5rem; color: var(--cyan); font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
-.knowledge-card h3 { max-width: 420px; color: var(--text); font-size: 1.8rem; font-weight: 400; line-height: 1.25; }
-.knowledge-card > p:not(.knowledge-type) { margin-top: 1rem; color: var(--text-mid); line-height: 1.75; }
-.knowledge-card .article-link { margin-top: auto; }
-.content-index-hero { min-height: 500px; padding: 7rem 1.5rem 3.5rem; }
-.content-index-title { font-size: clamp(3.5rem, 7vw, 6.5rem); }
-.content-index-title em { color: var(--cyan); font-style: italic; }
-.content-index-intro { max-width: 600px; margin-top: 1.5rem; color: var(--text-mid); font-size: 1.2rem; }
-.content-index-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5px; background: var(--border); }
-
-@media (max-width: 900px) {
-  .knowledge-index,
-  .content-index-grid { padding: 5rem 1.5rem; }
-  .knowledge-grid { grid-template-columns: 1fr; }
-  .content-index-hero { min-height: auto; padding: 7rem 1.5rem 3.5rem; }
-  .content-index-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-  .knowledge-index,
-  .content-index-grid { padding: 4rem 1rem; }
-  .knowledge-title,
-  .content-index-title { font-size: 2.1rem; }
-  .knowledge-card { min-height: 300px; padding: 1.5rem; }
-  .content-index-hero { padding: 6.5rem 1rem 3rem; }
-}
-
-html, body { width: 100%; max-width: 100%; }
-img, svg, video, canvas { max-width: 100%; }
-main, section, article, aside, nav, footer { min-width: 0; }
-nav { max-height: none; }
-.hero, .about, .focus, .knowledge-index, .approach, .team, .contact, .products-hero, .product-hero, .product-overview, .product-contact, .content-index-hero, footer { width: 100%; }
-.product-hero-actions,
-.hero-actions { max-width: 100%; }
-@media (min-width: 901px) and (max-width: 1200px) {
-  nav { padding-inline: 3rem; }
-  .nav-links { gap: 2rem; }
 
   .hero {
-    min-height: 520px;
-    padding: 4.5rem 3rem 1.5rem;
+    min-height: auto;
+    padding-top: 3.5rem;
   }
 
   .about,
@@ -479,26 +364,45 @@ nav { max-height: none; }
   .team,
   .articles,
   .contact,
+  .knowledge-index,
   .product-overview,
   .product-contact,
-  .knowledge-index,
+  .content-index-grid,
   footer {
-    padding-top: 2.25rem;
-    padding-bottom: 2.25rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
   }
 
-  .section-label,
+  .about,
+  .approach-inner,
+  .contact,
+  .product-overview,
+  .product-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .about-sticky {
+    position: static;
+  }
+
   .focus-header,
   .articles-header,
+  .knowledge-header,
   .team-title,
-  .ventures-title,
-  .knowledge-header {
-    margin-bottom: 1.25rem;
+  .ventures-title {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    height: 58px;
   }
 
-  .line-divider { display: none; }
-}
-@media (min-width: 901px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+
   .about,
   .focus,
   .ventures,
@@ -507,21 +411,97 @@ nav { max-height: none; }
   .articles,
   .contact,
   .knowledge-index,
-  .content-index-grid,
   .product-overview,
   .product-contact,
+  .content-index-grid,
   footer {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .section-label {
+    margin-bottom: 1.5rem;
   }
 
   .step {
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
 
   .venture-row {
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
+  }
+}
+
+/* Final responsive layout: continuous sections and one normal header */
+nav {
+  position: relative;
+  height: 72px;
+}
+
+.hero {
+  min-height: 560px;
+  padding-top: 5rem;
+}
+
+.line-divider {
+  display: none;
+}
+
+.about,
+.focus,
+.ventures,
+.approach,
+.team,
+.articles,
+.contact,
+.knowledge-index,
+.product-overview,
+.product-contact,
+.content-index-grid,
+footer {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.focus-header,
+.articles-header,
+.knowledge-header,
+.team-title,
+.ventures-title {
+  margin-bottom: 2.5rem;
+}
+
+.step {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.venture-row {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .about,
+  .focus,
+  .ventures,
+  .approach,
+  .team,
+  .articles,
+  .contact,
+  .knowledge-index,
+  .product-overview,
+  .product-contact,
+  .content-index-grid,
+  footer {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding-top: 3.5rem;
   }
 }
