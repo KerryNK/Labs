@@ -25,7 +25,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/documents/', include('library.urls')),
     path('products/', TemplateView.as_view(template_name='products.html'), name='products'),
-    path('kenyaworks/', TemplateView.as_view(template_name='kenyaworks.html'), name='kenyaworks'),
+    path('kenyaworks/', RedirectView.as_view(url=reverse_lazy('products'), permanent=True)),
     path('articles/', TemplateView.as_view(template_name='articles.html'), name='articles'),
     path('research/', TemplateView.as_view(template_name='research.html'), name='research'),
 ]
