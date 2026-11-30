@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe-Coding Security Checklist: Prevent AI App Failures | Kōrva Labs</title>
+  <meta name="description" content="A founder-ready checklist for securing vibe-coded apps. Learn from reported AI-startup failures, prevent exposed secrets and database breaches, and prepare for production." />
+  <meta name="keywords" content="vibe coding security checklist, AI-assisted app security, AI-generated code security, startup technical debt, Supabase security checklist, AI app production readiness" />
+  <meta name="author" content="Kōrva Labs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Vibe-Coding Pre-Flight Checklist for Startup Founders" />
+  <meta property="og:description" content="Case studies, security research, and a practical checklist to help startups ship AI-built products without avoidable security and operational risk." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ship AI-built apps safely: the vibe-coding pre-flight checklist" />
+  <meta name="twitter:description" content="A founder-ready guide to securing vibe-coded applications before launch and scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
+</head>
+<body class="blog-page">
+  <nav aria-label="Main navigation">
+    <a class="nav-logo" href="{% url 'home' %}" aria-label="Kōrva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Kōrva Labs" /></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links"><li><a href="{% url 'home' %}#articles">Research &amp; articles</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
+  </nav>
+
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <div>
+        <p class="article-kicker">Research brief · AI &amp; product systems</p>
+        <h1 class="article-heading">The vibe-coding pre-flight checklist: how startups can ship AI-built products without creating a security or scalability crisis</h1>
+        <p class="article-deck">AI can take a founder from idea to working software in days. The production question is what keeps that speed from becoming a security incident, an outage, or a maintenance liability.</p>
+      </div>
+      <p class="article-byline"><strong>Kōrva Labs</strong>Research brief<br />12–15 minute read</p>
+    </div>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-aside" aria-label="Article summary">
+      <p class="article-aside-label">The short answer</p>
+      <p>Use AI to accelerate prototypes and learning. Before customers, money, or sensitive data are involved, establish ownership, server-side controls, monitoring, backups, and a tested recovery path.</p>
+    </aside>
+
+    <article class="article-body">
+      <p>AI-assisted coding has changed the economics of building software. A founder can move from idea to a functional product in days, test demand before hiring a full engineering team, and iterate on customer feedback at a pace that was previously difficult to reach.</p>
+      <p>That is a real advantage. But a working demo is not necessarily a production-ready business. The risk is not simply that AI writes imperfect code; it is that AI makes it easy to skip the decisions that make software durable: authentication, permissions, data boundaries, testing, observability, backups, and ownership.</p>
+      <p>A vibe-coded app becomes a liability when it reaches real customers before anyone can answer a basic question:</p>
+      <blockquote class="article-callout"><strong>Who can access this data, what happens when the product fails, and how do we recover?</strong></blockquote>
+      <p>This brief gives founders a practical way to keep the speed of AI-assisted development without treating security, reliability, and maintainability as future problems.</p>
+
+      <h2>Executive summary</h2>
+      <p>Vibe coding—building software through natural-language prompts and rapid iteration with AI coding tools—can be effective for prototypes, internal tools, landing pages, and early product experiments. It becomes dangerous when teams treat generated output as production infrastructure without review and operational controls.</p>
+      <ul>
+        <li>Public incident reports describe exposed frontend credentials, bypassable access controls, and database misconfiguration.</li>
+        <li>Security scans and studies report recurring weaknesses across AI-built applications, rather than one unusual class of failure.</li>
+        <li>Survey findings suggest maintenance and technical debt can absorb a meaningful share of future engineering budgets.</li>
+        <li>The practical response is a release gate: verify identity, permissions, data access, monitoring, backups, and recovery before widening customer exposure.</li>
+      </ul>
+      <p>The implication is not “do not use AI.” It is: <strong>do not confuse a working demo with a secure, observable, recoverable production system.</strong></p>
+
+      <h2>What vibe coding is—and where it fits</h2>
+      <p>Vibe coding is the practice of building software primarily through natural-language prompts and rapid iteration with AI coding tools. It can include tools such as Cursor, Claude Code, Replit, Codex, and similar development environments.</p>
+      <p>It is useful for validating a product hypothesis, building a prototype or internal workflow, exploring a feature before committing engineering resources, and accelerating routine implementation once architecture is understood. It should not be treated as an accountability substitute for systems involving identity, payments, sensitive data, multi-tenant permissions, regulated workflows, or critical customer journeys.</p>
+      <p>The question is not “Should we use vibe coding or hire engineers?” A better question is: <strong>where should AI-assisted development operate, and what controls must exist before it touches customers, money, or sensitive data?</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Good fit for AI-assisted development</th><th scope="col">Needs engineering controls before release</th></tr></thead>
+          <tbody>
+            <tr><td>Prototypes and proof-of-concepts</td><td>Authentication and authorization</td></tr>
+            <tr><td>Internal tools and admin dashboards</td><td>Payments and financial logic</td></tr>
+            <tr><td>Marketing pages and UI experiments</td><td>Customer-data access and privacy controls</td></tr>
+            <tr><td>Boilerplate, tests, and documentation drafts</td><td>Multi-tenant permissions and production database configuration</td></tr>
+            <tr><td>Feature spikes and customer discovery</td><td>Compliance-sensitive data processing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why speed can become a hidden liability</h2>
+      <p>AI lowers the cost of producing a first version. It does not automatically lower the cost of maintaining, securing, and evolving that version. If the codebase is inconsistent or undocumented, the cost may simply move downstream.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Risk</th><th scope="col">What it can look like</th><th scope="col">Business consequence</th></tr></thead>
+          <tbody>
+            <tr><td>Security exposure</td><td>Secrets in frontend bundles, public databases, missing authorization</td><td>Data exposure, customer churn, emergency remediation</td></tr>
+            <tr><td>Scalability failure</td><td>Tightly coupled code, unbounded queries, no load testing</td><td>Outages, slow performance, infrastructure cost spikes</td></tr>
+            <tr><td>Technical debt</td><td>Inconsistent patterns, duplicated logic, unclear ownership</td><td>Slower delivery and higher maintenance costs</td></tr>
+            <tr><td>Operational fragility</td><td>No monitoring, backups, rollback plan, or incident response</td><td>Longer outages, data loss, reputational damage</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Industry reporting on Appian research says 96% of surveyed IT leaders expect AI-enabled development to increase technical debt, while more than half expect support and maintenance of AI-built applications to use at least 20% of innovation budgets within two years. These are survey expectations, not a forecast for every startup; they are still a useful reminder to budget for ownership after launch. <a href="https://www.itpro.com/software-engineering/vibe-coded-software-has-caused-a-technical-debt-explosion" target="_blank" rel="noopener noreferrer">ITPro’s report on the research</a> and <a href="https://www.ibm.com/content/adobe-cms/ae/ar/think/insights/reduce-technical-debt/jcr:content" target="_blank" rel="noopener noreferrer">IBM’s technical-debt guidance</a> discuss this maintenance risk.</p>
+
+      <h2>Incident evidence: recurring failures, not exotic attacks</h2>
+      <p>Public reporting and security research point to familiar production failures: exposed credentials, missing authorization, overly permissive databases, unvalidated inputs, and no recovery plan. The figures below are reported findings; they are not a claim that every AI-built application has these flaws.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Case or study</th><th scope="col">What was reported</th><th scope="col">Founder lesson</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Enrichlead</strong></td><td>Public accounts describe exposed frontend API keys and a bypassable paywall in a paid SaaS reportedly built with Cursor and no hand-written code. The product was reportedly overrun within 48 hours and the startup later shut down.</td><td>The browser is not a security boundary. Enforce entitlements on the server.</td></tr>
+            <tr><td><strong>Moltbook</strong></td><td>Wiz researchers reported a Supabase key in client-side JavaScript that allowed full read-and-write access to the production database, with reported exposure of 1.5 million API tokens and 35,000 email addresses.</td><td>Managed platforms reduce infrastructure work, not security responsibility.</td></tr>
+            <tr><td><strong>Escape scan</strong></td><td>A scan of 5,600 publicly available vibe-coded applications reported 2,000+ distinct vulnerabilities, 400+ exposed secrets, and 175 personal-data leakage cases.</td><td>Repeated findings indicate systemic patterns worth testing for.</td></tr>
+            <tr><td><strong>Astra Security study</strong></td><td>A study of four AI coding platforms reported 137 exploitable vulnerabilities across generated applications, with five security gaps shared by all four.</td><td>“Be secure” is not a security requirement or release test.</td></tr>
+            <tr><td><strong>Veracode findings</strong></td><td>Reported analysis said 45% of AI-generated code samples failed security tests; more than 5,000 analyzed applications had no authentication.</td><td>Security testing belongs in the definition of done.</td></tr>
+            <tr><td><strong>Appian / ITPro</strong></td><td>A survey found 96% of IT leaders expected increased technical debt; over half expected maintenance to consume at least 20% of innovation budgets within two years.</td><td>Some of the largest costs can arrive after launch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>See the linked source notes at the end of this brief. Where a figure comes from a survey, scan, or secondary report, treat it as that source’s finding and consider its scope and methodology before generalizing.</p>
+
+      <h2>The four failure modes founders should recognize</h2>
+      <h3>1 · Secrets become public</h3>
+      <p>An exposed API key can grant access to customer records, databases, internal APIs, or third-party services. Common paths include keys embedded in frontend JavaScript, secret-bearing files committed to Git, credentials copied into tickets or chat, and exposed keys that are never rotated.</p>
+      <p><strong>Rule:</strong> Keep credentials outside the codebase, restrict their permissions, use separate keys for each environment, and rotate any credential that may have been exposed. Treat a committed secret as an incident—even if the repository is private today.</p>
+
+      <h3>2 · Authorization is missing</h3>
+      <p>Authentication asks, “Who are you?” Authorization asks, “What are you allowed to do?” A signed-in user may still be able to change an identifier in a URL or request and access someone else’s records. This class of weakness is commonly called insecure direct object reference (IDOR).</p>
+      <ul>
+        <li>Check authentication on the server for every protected request.</li>
+        <li>Check that the authenticated user is authorized for the specific resource and action.</li>
+        <li>Test with at least two accounts and attempt cross-account access.</li>
+      </ul>
+      <p>A UI check, hidden route, or client-side role flag is not authorization.</p>
+
+      <h3>3 · The database or storage is exposed</h3>
+      <p>Backend-as-a-service platforms and managed databases reduce infrastructure work, but access policies still need to match the product’s data boundaries. Risky defaults include public endpoints, permissive row-level security (RLS), public storage buckets, service keys in the browser, and credentials with more permissions than necessary.</p>
+      <p><strong>Rule:</strong> Confirm access rules for read, insert, update, and delete; test them with real user accounts; keep private files private; and rotate credentials after suspected exposure. A database is not private merely because the UI does not show it.</p>
+
+      <h3>4 · Nobody can see or recover from failure</h3>
+      <p>A product can look perfect in a demo and still be operationally fragile. Without error visibility, uptime checks, backups, restore tests, and a rollback plan, customers are inside an unmanaged experiment.</p>
+      <p><strong>Rule:</strong> Before launch, establish error tracking, uptime monitoring, alerts, automated backups, a tested restore, a rollback plan, and a named incident owner. You cannot respond reliably to an incident you cannot see.</p>
+
+      <h2>Two cases in more detail</h2>
+      <h3>Enrichlead: when a client-side rule becomes a business failure</h3>
+      <p>The Enrichlead account is useful because it illustrates how quickly a security weakness can become a business problem. Public reporting describes a paid SaaS reportedly built with Cursor and “zero hand-written code.” Exposed frontend API keys and a bypassable paywall were followed by product overrun within 48 hours and a subsequent shutdown. The details are documented in an <a href="https://arxiv.org/html/2608.20446" target="_blank" rel="noopener noreferrer">academic review of vibe-coding practice and risk</a>.</p>
+      <p>This is not an argument that a particular AI tool is unsafe. It is an argument that <strong>client-side enforcement is not security</strong>. If a paywall, usage limit, entitlement, or permission can be bypassed in the browser, it does not exist as a business control.</p>
+      <blockquote class="article-callout"><strong>If the customer can influence it, the server must verify it.</strong></blockquote>
+      <p>That applies to pricing, plan limits, file access, admin actions, API usage, and every other rule that affects revenue or trust.</p>
+
+      <h3>Moltbook: one exposed key, broad database access</h3>
+      <p>Wiz’s Moltbook analysis illustrates why database configuration deserves the same care as application code. The researchers reported that a Supabase key exposed in client-side JavaScript granted full read-and-write access to the production database, with 1.5 million API tokens and 35,000 email addresses reportedly exposed.</p>
+      <p>The lesson is not that Supabase is inherently insecure. The lesson is that the application’s data-access layer needs to be configured and tested. For any backend-as-a-service platform, verify that RLS is enabled, policies cover each operation, service-role keys stay server-side, private storage is not public, and credentials are rotated after a suspected leak.</p>
+
+      <h2>The pre-flight checklist</h2>
+      <p>Use this before launch, before a major release, and before onboarding customers with sensitive data. Adapt it to the product’s data, threat model, and legal obligations.</p>
+
+      <h3>1 · Define the production boundary</h3>
+      <ul class="checklist">
+        <li>☐ Separate prototype-only features from production-critical features.</li>
+        <li>☐ Classify data as public, internal, personal, financial, health-related, or confidential.</li>
+        <li>☐ Map the user, frontend, API, database, third parties, background jobs, and AI providers.</li>
+        <li>☐ Document primary user journeys and permission rules.</li>
+        <li>☐ Assign owners for authentication, payments, data access, infrastructure, and incident response.</li>
+        <li>☐ Define “production-ready” before the first customer is onboarded.</li>
+      </ul>
+      <p><strong>Critical:</strong> Do not begin production development until someone owns the security and operational model.</p>
+
+      <h3>2 · Protect secrets and credentials</h3>
+      <ul class="checklist">
+        <li>☐ Ignore <code>.env</code>, <code>.env.local</code>, and other secret-bearing files in version control.</li>
+        <li>☐ Check that API keys, database passwords, service tokens, and certificates are not committed.</li>
+        <li>☐ Scan Git history for previously exposed credentials.</li>
+        <li>☐ Store secrets in environment variables or a managed secret manager.</li>
+        <li>☐ Keep server-only keys out of frontend bundles.</li>
+        <li>☐ Rotate and revoke credentials that may have been exposed.</li>
+        <li>☐ Use separate credentials for development, staging, and production, with least privilege.</li>
+      </ul>
+      <p><strong>Critical:</strong> A committed secret is an incident, even if the repository is private today.</p>
+
+      <h3>3 · Enforce authentication and authorization</h3>
+      <ul class="checklist">
+        <li>☐ Require server-side authentication on every route that accesses protected data.</li>
+        <li>☐ Apply authorization checks on the server, not only in the UI.</li>
+        <li>☐ Test that one user cannot access another user’s records by changing IDs, URLs, or request bodies.</li>
+        <li>☐ Enable RLS or equivalent policies for user-facing data.</li>
+        <li>☐ Separate normal users, staff, and administrators into explicit roles.</li>
+        <li>☐ Secure password reset, email verification, account recovery, and session revocation.</li>
+        <li>☐ Test logout, token expiry, and concurrent-session behavior.</li>
+      </ul>
+      <p><strong>Critical:</strong> Test authorization with at least two real accounts before launch.</p>
+
+      <h3>4 · Secure the database and storage</h3>
+      <ul class="checklist">
+        <li>☐ Enable access controls for every user-facing table.</li>
+        <li>☐ Write and test policies for read, insert, update, and delete operations.</li>
+        <li>☐ Ensure private uploads are not publicly accessible; use short-lived signed URLs where appropriate.</li>
+        <li>☐ Restrict database access to approved application environments.</li>
+        <li>☐ Replace default credentials with strong, unique secrets.</li>
+        <li>☐ Use parameterized queries or an ORM; never construct SQL directly from raw user input.</li>
+        <li>☐ Validate data before it reaches the database and review storage-bucket permissions.</li>
+      </ul>
+      <p><strong>Critical:</strong> “The database is private because the frontend does not show it” is not a security control.</p>
+
+      <h3>5 · Harden every API endpoint</h3>
+      <ul class="checklist">
+        <li>☐ Apply authentication middleware to every protected endpoint.</li>
+        <li>☐ Validate request bodies, query parameters, headers, path parameters, and file inputs.</li>
+        <li>☐ Return controlled client errors for invalid input; do not expose stack traces or database details.</li>
+        <li>☐ Rate-limit login, registration, password reset, uploads, AI generation, and expensive operations.</li>
+        <li>☐ Enable CSRF protection for cookie-based authentication.</li>
+        <li>☐ Log failed authentication attempts, permission denials, and suspicious requests without logging secrets.</li>
+      </ul>
+      <p><strong>Critical:</strong> Every write endpoint should answer: who is allowed to do this, and what input is allowed?</p>
+
+      <h3>6 · Configure browser and transport security</h3>
+      <ul class="checklist">
+        <li>☐ Restrict CORS origins to the domains that need access; avoid wildcard origins with credentials.</li>
+        <li>☐ Set an appropriate Content Security Policy and security headers.</li>
+        <li>☐ Redirect production traffic to HTTPS.</li>
+        <li>☐ Configure cookies as secure, HTTP-only, and same-site where applicable.</li>
+      </ul>
+
+      <h3>7 · Protect payments and webhooks</h3>
+      <ul class="checklist">
+        <li>☐ Validate webhook signatures server-side and process only verified events.</li>
+        <li>☐ Make webhook processing idempotent to prevent duplicate records.</li>
+        <li>☐ Never trust prices, discounts, quantities, or plan upgrades supplied by the browser.</li>
+        <li>☐ Keep pricing and entitlement rules on the server.</li>
+        <li>☐ Test failed payments, refunds, retries, and duplicate webhook deliveries.</li>
+      </ul>
+      <p><strong>Critical:</strong> Never let the client determine what a user is entitled to access.</p>
+
+      <h3>8 · Secure uploads and AI-generated content</h3>
+      <ul class="checklist">
+        <li>☐ Validate file type and size on the server; prevent executable uploads where possible.</li>
+        <li>☐ Store sensitive uploads privately and use expiring access links.</li>
+        <li>☐ Review AI-generated output before it triggers irreversible actions.</li>
+        <li>☐ Ensure generated content cannot bypass permissions or expose secrets.</li>
+      </ul>
+
+      <h3>9 · Add observability before launch</h3>
+      <ul class="checklist">
+        <li>☐ Configure error tracking and uptime monitoring for the application and critical dependencies.</li>
+        <li>☐ Alert on elevated 5xx rates, authentication failures, database errors, and webhook failures.</li>
+        <li>☐ Redact secrets, tokens, passwords, and unnecessary personal data from logs.</li>
+        <li>☐ Confirm the team can access logs and dashboards during an incident.</li>
+      </ul>
+      <p><strong>Critical:</strong> You cannot respond to an incident you cannot see.</p>
+
+      <h3>10 · Prepare for failure</h3>
+      <ul class="checklist">
+        <li>☐ Enable automated backups and store them separately from the primary database.</li>
+        <li>☐ Encrypt backups at rest and test a restore—not merely that backups exist.</li>
+        <li>☐ Document a deployment rollback plan and incident escalation path.</li>
+        <li>☐ Name an incident owner and define how users will be notified.</li>
+        <li>☐ Rehearse a database restore and application rollback.</li>
+      </ul>
+      <p><strong>Critical:</strong> An untested backup is not a backup.</p>
+
+      <h3>11 · Control dependencies and deployment</h3>
+      <ul class="checklist">
+        <li>☐ Run dependency vulnerability scans regularly and address known issues before launch.</li>
+        <li>☐ Verify package names and sources; AI tools can suggest nonexistent or unsafe dependencies.</li>
+        <li>☐ Commit lockfiles, use reproducible builds, and separate development, staging, and production.</li>
+        <li>☐ Disable debug mode and development tools in production; run services with least privilege.</li>
+      </ul>
+
+      <h3>12 · Run manual adversarial tests</h3>
+      <ul class="checklist">
+        <li>☐ Create two accounts and try to access the other account’s data.</li>
+        <li>☐ Attempt admin actions as a normal user and protected API calls without authentication.</li>
+        <li>☐ Submit malformed, oversized, and unexpected inputs; upload unexpected file types.</li>
+        <li>☐ Try repeated login attempts, password resets, and access to debug or configuration endpoints.</li>
+        <li>☐ Replay payment or webhook events where applicable.</li>
+        <li>☐ Confirm errors reveal no internal implementation details.</li>
+      </ul>
+
+      <h2>The launch gate</h2>
+      <p>Replace “we think we’re ready” with an explicit release decision. A limited release can be useful, but it should be intentional and bounded—not an accidental consequence of an unreviewed deployment.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Status</th><th scope="col">Release decision</th><th scope="col">Requirement</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Green</strong></td><td>Safe to expose to customers</td><td>Critical controls pass; monitoring, backups, and recovery are tested.</td></tr>
+            <tr><td><strong>Yellow</strong></td><td>Limited release only</td><td>Core controls pass; remaining gaps are bounded and non-critical, with owners and deadlines.</td></tr>
+            <tr><td><strong>Red</strong></td><td>Do not expose to customers</td><td>Any critical authentication, authorization, database, secret, payment, or recovery control fails.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Risk-assessment matrix</h2>
+      <p>Use this in a founder review, engineering plan, or investor diligence discussion. Adjust baseline ratings to fit the product and data it handles.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Risk area</th><th scope="col">Baseline</th><th scope="col">AI-build multiplier</th><th scope="col">Failure signal</th><th scope="col">Required control</th><th scope="col">Owner</th></tr></thead>
+          <tbody>
+            <tr><td>Secrets</td><td>Medium</td><td>High</td><td>Keys in frontend or Git history</td><td>Secret scanning, rotation, managed secrets</td><td>Engineering lead</td></tr>
+            <tr><td>Authentication</td><td>Medium</td><td>High</td><td>Public routes or weak sessions</td><td>Server-side authentication and tests</td><td>Security owner</td></tr>
+            <tr><td>Authorization</td><td>Medium</td><td>Critical</td><td>Users can access others’ data</td><td>RLS, policy tests, IDOR tests</td><td>Backend owner</td></tr>
+            <tr><td>Database</td><td>Medium</td><td>Critical</td><td>Public endpoint or permissive policies</td><td>Network restrictions, RLS, credential rotation</td><td>Infrastructure owner</td></tr>
+            <tr><td>API abuse</td><td>Medium</td><td>High</td><td>No limits; expensive AI calls abused</td><td>Rate limits, quotas, anomaly alerts</td><td>Platform owner</td></tr>
+            <tr><td>Payments</td><td>High</td><td>Critical</td><td>Client-controlled prices or unverified webhooks</td><td>Server-side entitlements and signature checks</td><td>Payments owner</td></tr>
+            <tr><td>File handling</td><td>Medium</td><td>High</td><td>Public uploads or oversized files</td><td>Validation, private storage, signed URLs</td><td>Product engineer</td></tr>
+            <tr><td>Scalability</td><td>Medium</td><td>High</td><td>Latency, outages, runaway costs</td><td>Load tests, caching, query limits</td><td>Engineering lead</td></tr>
+            <tr><td>Technical debt</td><td>Medium</td><td>High</td><td>Rising maintenance time, inconsistent patterns</td><td>Standards, documentation, refactoring budget</td><td>Engineering lead</td></tr>
+            <tr><td>Observability</td><td>Medium</td><td>High</td><td>No visibility into errors or incidents</td><td>Error tracking, uptime monitoring, alerts</td><td>Operations owner</td></tr>
+            <tr><td>Recovery</td><td>Medium</td><td>High</td><td>No tested restore or rollback</td><td>Backups, restore tests, incident runbook</td><td>Operations owner</td></tr>
+            <tr><td>Compliance</td><td>Varies</td><td>High</td><td>Sensitive data without controls</td><td>Classification, access logs, retention policy</td><td>Founder / legal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Budget for the “vibe tax”</h2>
+      <p>AI-assisted development does not eliminate engineering cost. It can shift cost from initial implementation to maintenance, security, refactoring, and operations. Treat these allocations as a planning model, not a universal benchmark; adjust for product maturity, compliance needs, and customer criticality.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Budget category</th><th scope="col">Planning range</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>New feature development</td><td>50–65%</td><td>Customer value and validated roadmap work</td></tr>
+            <tr><td>Security and compliance</td><td>10–15%</td><td>Access controls, scanning, remediation, audits</td></tr>
+            <tr><td>Refactoring and technical debt</td><td>15–25%</td><td>Architecture, documentation, and test coverage</td></tr>
+            <tr><td>Reliability and operations</td><td>5–10%</td><td>Monitoring, backups, incident response, performance</td></tr>
+            <tr><td>AI tooling and evaluation</td><td>5–10%</td><td>Model access, evaluation, and developer enablement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A team that allocates zero capacity to maintenance is not saving money; it is deferring an unpriced liability.</p>
+
+      <h2>A 30-day hardening plan</h2>
+      <h3>Days 1–7 · Establish control</h3>
+      <ul><li>Inventory secrets, databases, third-party services, and user-data flows.</li><li>Remove exposed secrets and rotate credentials.</li><li>Enable secret and dependency scanning; sketch the architecture and assign control owners.</li></ul>
+      <h3>Days 8–14 · Secure the core</h3>
+      <ul><li>Implement or verify server-side authentication and row-level access policies.</li><li>Test authorization with multiple accounts and validate user-facing inputs.</li><li>Add rate limits and configure CORS and security headers.</li></ul>
+      <h3>Days 15–21 · Make failure visible</h3>
+      <ul><li>Deploy error tracking and uptime monitoring with actionable alerts.</li><li>Enable automated backups and test a restore.</li><li>Document a rollback plan and incident-response runbook.</li></ul>
+      <h3>Days 22–30 · Make it repeatable</h3>
+      <ul><li>Automate tests for permissions and critical workflows.</li><li>Add security checks to CI/CD and create an AI coding standard for secrets, validation, authorization, and testing.</li><li>Run a manual adversarial test and make an explicit release decision.</li></ul>
+
+      <h2>Kōrva Labs perspective</h2>
+      <p>AI-assisted development should compress the distance between idea and validated learning—not the distance between idea and unmanaged operational risk.</p>
+      <ol>
+        <li>Prototype quickly with AI.</li>
+        <li>Define architecture and permissions before productionizing.</li>
+        <li>Require tests, reviews, scanning, and observability.</li>
+        <li>Monitor production continuously.</li>
+        <li>Reserve capacity for refactoring and hardening.</li>
+        <li>Move from “it works” to “it is safe, observable, and recoverable.”</li>
+      </ol>
+      <p>Speed is an advantage only when it does not create a hidden tax on every future feature, customer, and dollar of revenue.</p>
+
+      <h2>Sources &amp; further reading</h2>
+      <p>We distinguish primary research and incident evidence from secondary summaries and practitioner guidance. Reported findings should be read in the context of each source’s methodology and scope.</p>
+      <h3>Research and incident reporting</h3>
+      <ol>
+        <li><strong>Astra Security, “The Security Cost of Vibe Coding.”</strong> Study of four AI coding platforms and reported penetration-testing findings. <a href="https://www.news10.com/business/press-releases/globenewswire/9883071/want-secure-ai-built-apps-astras-study-shows-what-to-write-in-the-prompt" target="_blank" rel="noopener noreferrer">Study coverage</a>.</li>
+        <li><strong>Escape, scan of publicly available vibe-coded applications.</strong> Reported scan results include 5,600 applications, 2,000+ vulnerabilities, 400+ exposed secrets, and 175 personal-data leakage cases. <a href="https://pranava0x0.github.io/vibe-coding-security/advisories/ongoing-vibe-platform-exposure.md" target="_blank" rel="noopener noreferrer">Research advisory</a>.</li>
+        <li><strong>Caspio, summary of Escape’s scan.</strong> Secondary account of headline scan metrics. <a href="https://www.caspio.com/blog/secure-alternative-to-vibe-coding/" target="_blank" rel="noopener noreferrer">Read the summary</a>.</li>
+        <li><strong>Wiz research on Moltbook.</strong> The incident and exposed Supabase key are discussed in <a href="https://www.vybe.build/blog/is-vibe-coding-safe" target="_blank" rel="noopener noreferrer">this incident analysis</a> and <a href="https://easital.com/blog-details/vibe-coding-security-research-and-incidents" target="_blank" rel="noopener noreferrer">Easital’s research overview</a>.</li>
+        <li><strong>Tines, “Vibe coding security risks: what actually goes wrong.”</strong> Practitioner analysis of recurring security failures. <a href="https://www.tines.com/blog/vibe-coding-security-risks-what-actually-goes-wrong/" target="_blank" rel="noopener noreferrer">Read the article</a>.</li>
+        <li><strong>Academic review, “Vibe Coding: Practice, Performance, Productivity, and Risk.”</strong> Includes discussion of documented incidents such as Enrichlead. <a href="https://arxiv.org/html/2608.20446" target="_blank" rel="noopener noreferrer">Read on arXiv</a>.</li>
+        <li><strong>“Understanding the (In)Security of Vibe-Coded Applications.”</strong> Systematic study of real-world application security. <a href="https://arxiv.org/html/2606.23130" target="_blank" rel="noopener noreferrer">Read on arXiv</a>.</li>
+        <li><strong>SecureVibeBench.</strong> Benchmark for evaluating secure code generation in vulnerability-introducing scenarios. <a href="https://arxiv.org/html/2509.22097" target="_blank" rel="noopener noreferrer">Read on arXiv</a>.</li>
+        <li><strong>Veracode GenAI Code Security Report.</strong> Findings are cited in <a href="https://www.tines.com/blog/vibe-coding-security-risks-what-actually-goes-wrong/" target="_blank" rel="noopener noreferrer">Tines’ incident analysis</a>.</li>
+        <li><strong>Appian research, reported by ITPro.</strong> Survey findings on AI-enabled development and technical debt. <a href="https://www.itpro.com/software-engineering/vibe-coded-software-has-caused-a-technical-debt-explosion" target="_blank" rel="noopener noreferrer">Read the report</a>.</li>
+        <li><strong>IBM, “Reducing technical debt in 2026.”</strong> Guidance on technical debt and AI-assisted development. <a href="https://www.ibm.com/content/adobe-cms/ae/ar/think/insights/reduce-technical-debt/jcr:content" target="_blank" rel="noopener noreferrer">Read IBM’s guidance</a>.</li>
+      </ol>
+      <h3>Practical checklists and commentary</h3>
+      <ol start="12">
+        <li><strong>BenAV Labs, <code>vibe-check</code>.</strong> AI rules, audit prompts, and a manual security checklist. <a href="https://github.com/benavlabs/vibe-check" target="_blank" rel="noopener noreferrer">View the repository</a>.</li>
+        <li><strong>Netlify, AI-generated apps security checklist.</strong> Deployment, access-control, and production-readiness guidance. <a href="https://www.netlify.com/guides/security-checklist/" target="_blank" rel="noopener noreferrer">Read the checklist</a>.</li>
+        <li><strong>Supabase, “The Vibe Coding Master Checklist.”</strong> Security, performance, and deployment guidance for AI-generated applications. <a href="https://supabase.com/blog/the-vibe-coding-master-checklist" target="_blank" rel="noopener noreferrer">Read the checklist</a>.</li>
+        <li><strong>Keshia Rose, Vibe Coding Security Checklist.</strong> Practitioner checklist shared on <a href="https://www.linkedin.com/posts/keshia-rose_vibe-coding-security-checklist-to-prevent-activity-7395179621857644544-r5Vi" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</li>
+        <li><strong>Cycode, “Top AI Security Vulnerabilities to Watch Out for in 2026.”</strong> Broader AI-security trend context. <a href="https://cycode.com/blog/ai-security-vulnerabilities/" target="_blank" rel="noopener noreferrer">Read the analysis</a>.</li>
+        <li><strong>Positech Global, “AI in 2026: the threat outside and within.”</strong> Broader commentary on AI-related security exposure. <a href="https://positechglobal.com/research/analytics/ai-in-2026-the-threat-outside-and-within/" target="_blank" rel="noopener noreferrer">Read the research</a>.</li>
+      </ol>
+      <p><strong>Editorial note:</strong> Treat anonymous posts, unsourced incident costs, and unverified shutdown estimates as anecdotal—not established facts. This brief uses qualifying language where claims are reported through secondary sources.</p>
+
+      <section class="article-cta">
+        <h2>Before the next launch</h2>
+        <p>Use this checklist before exposing your next AI-built product to customers. If any critical control is unchecked, assign an owner and resolve it before widening access.</p>
+        <a href="{% url 'home' %}#contact">Talk to Kōrva Labs</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="" /><span class="footer-brand-text">Kōrva <span>Labs</span></span></div><p class="footer-tagline">Research and execution at the frontier.</p></div>
+    <div class="footer-right"><ul class="footer-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#articles">Research &amp; articles</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul><p class="footer-copy">© 2026 Kōrva Labs</p></div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      links.classList.toggle('is-open', !open);
+    });
+  </script>
+</body>
+</html>

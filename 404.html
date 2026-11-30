@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,9 +30,9 @@
     <h1>Lost in transit.</h1>
     <p>We could not find the page you were looking for. Return to the Korva Labs landing page or review the legal pages from below.</p>
     <div class="actions">
-      <a class="action" href="index.html">Back to home</a>
-      <a class="action" href="privacy-policy.html">Privacy</a>
-      <a class="action" href="terms-and-conditions.html">Terms</a>
+      <a class="action" href="{% url 'home' %}">Back to home</a>
+      <a class="action" href="{% url 'privacy_policy' %}">Privacy</a>
+      <a class="action" href="{% url 'terms' %}">Terms</a>
     </div>
     <div class="meta">Korva Labs · Research &amp; Development · Nairobi, Kenya</div>
   </main>
