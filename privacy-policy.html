@@ -5,21 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | Korva Labs</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #fafafa; color: #111; margin: 0; padding: 2rem; line-height: 1.7; }
-    .content { max-width: 780px; margin: 0 auto; }
-    h1, h2 { color: #111; }
-    h1 { margin-bottom: 0.5rem; }
-    h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-    p, li { margin-bottom: 1rem; }
-    ul { margin-left: 1.25rem; }
-    strong { color: #000; }
-    a { color: #0066cc; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
 </head>
-<body>
-  <div class="content">
+<body class="legal-page">
+  <nav aria-label="Main navigation">
+    <a class="nav-logo" href="{% url 'home' %}" aria-label="Korva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs" /></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'research' %}">Research</a></li><li><a href="{% url 'articles' %}">Articles</a></li><li><a href="{% url 'products' %}">Products</a></li><li><a href="{% url 'home' %}#team">Team</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="legal-content">
     <h1>Privacy Policy</h1>
     <p><strong>Effective Date:</strong> August 2026</p>
     <p>At Korva Labs, the research and product development arm of Korva Corp (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), we build technology and tools designed for East Africa and relevant to the world. We are committed to protecting your personal information and your right to privacy in accordance with the Kenya Data Protection Act (2019).</p>
@@ -53,6 +52,11 @@
     <p>If you have questions or comments about this policy, or wish to exercise your data rights, you may contact us at:</p>
     <p><strong>Email:</strong> <a href="mailto:privacy@korvacorp.com">privacy@korvacorp.com</a><br />
     <strong>Location:</strong> Nairobi, Kenya</p>
-  </div>
+  </main>
+  <footer>
+    <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs" /></div><div class="footer-tagline">The Research &amp; Development arm of Korva Corp · Nairobi, Kenya</div></div>
+    <div class="footer-right"><div class="footer-copy">Korva Labs © 2026 | <a href="{% url 'terms' %}">Terms &amp; Conditions</a> | <a href="{% url 'privacy_policy' %}" aria-current="page">Privacy Policy</a></div></div>
+  </footer>
+  <script src="{% static 'main.js' %}" defer></script>
 </body>
 </html>

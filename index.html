@@ -43,12 +43,13 @@
     <span></span>
   </button>
   <ul class="nav-links">
+    <li><a href="{% url 'home' %}" aria-current="page">Home</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#focus">Research</a></li>
+    <li><a href="{% url 'research' %}">Research</a></li>
     <li><a href="{% url 'articles' %}">Articles</a></li>
+    <li><a href="{% url 'products' %}">Products</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="{% url 'products' %}">Products</a></li>
   </ul>
 </nav>
 

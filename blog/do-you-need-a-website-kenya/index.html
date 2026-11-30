@@ -15,7 +15,7 @@
   <nav aria-label="Main navigation">
     <a class="nav-logo" href="{% url 'home' %}" aria-label="Korva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs" /></a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="nav-links"><li><a href="/#articles">All articles</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul>
+    <ul class="nav-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'research' %}">Research</a></li><li><a href="{% url 'articles' %}" aria-current="page">Articles</a></li><li><a href="{% url 'products' %}">Products</a></li><li><a href="{% url 'home' %}#team">Team</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
   </nav>
 
   <header class="article-hero">
@@ -105,23 +105,15 @@
       <section class="article-cta">
         <h2>Want help starting well?</h2>
         <p>Korva Labs can review your current online presence and shape a practical website plan around your customers, priorities, and budget.</p>
-        <a href="/#contact">Talk to Korva Labs</a>
+        <a href="{% url 'home' %}#contact">Talk to Korva Labs</a>
       </section>
     </article>
   </main>
 
   <footer>
     <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="" /><span class="footer-brand-text">Korva <span>Labs</span></span></div><p class="footer-tagline">Research and execution at the frontier.</p></div>
-    <div class="footer-right"><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/#articles">Articles</a></li><li><a href="/#contact">Contact</a></li></ul><p class="footer-copy">© 2026 Korva Labs</p></div>
+    <div class="footer-right"><ul class="footer-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'articles' %}">Articles</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul><p class="footer-copy">© 2026 Korva Labs</p></div>
   </footer>
-  <script>
-    const toggle = document.querySelector('.nav-toggle');
-    const links = document.querySelector('.nav-links');
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      links.classList.toggle('is-open', !open);
-    });
-  </script>
+  <script src="{% static 'main.js' %}" defer></script>
 </body>
 </html>

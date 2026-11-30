@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Launching Soon | Korva Labs</title>
-  <meta name="description" content="Korva Labs products are launching soon.">
+  <title>Products | Korva Labs</title>
+  <meta name="description" content="Explore practical software products from Korva Labs, including KenyaWorks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -23,8 +23,10 @@
     <ul class="nav-links">
       <li><a href="{% url 'home' %}">Home</a></li>
       <li><a href="{% url 'home' %}#about">About</a></li>
+      <li><a href="{% url 'research' %}">Research</a></li>
+      <li><a href="{% url 'articles' %}">Articles</a></li>
       <li><a href="{% url 'products' %}" aria-current="page">Products</a></li>
-      <li><a href="{% url 'home' %}#articles">Articles</a></li>
+      <li><a href="{% url 'home' %}#team">Team</a></li>
       <li><a href="{% url 'home' %}#contact">Contact</a></li>
     </ul>
   </nav>
@@ -32,11 +34,24 @@
   <main>
     <section class="products-hero">
       <div class="section-label reveal" data-num="P">Korva Labs Products</div>
-      <h1 class="products-title reveal">Korva Labs<br><em>products are launching soon.</em></h1>
-      <p class="products-intro reveal">Korva Labs builds practical software products. Our first products are coming soon.</p>
+      <h1 class="products-title reveal">Practical products.<br><em>Built for real work.</em></h1>
+      <p class="products-intro reveal">Explore the software we are building for organisations and teams. More Korva Labs products are in development.</p>
       <div class="hero-actions launch-actions">
-        <a class="btn-primary btn-magnetic" href="#contact">Stay updated</a>
-        <a class="btn-ghost btn-magnetic" href="{% url 'home' %}#contact">Contact us</a>
+        <a class="btn-primary btn-magnetic" href="#available-products">Explore products</a>
+        <a class="btn-ghost btn-magnetic" href="{% url 'home' %}#contact">Get product updates</a>
+      </div>
+    </section>
+    <section class="products-grid-section" id="available-products">
+      <div class="section-label reveal" data-num="01">Available product</div>
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="product-card-header">
+            <div><p class="product-category">Operations / SaaS</p><h2 class="product-name">KenyaWorks</h2></div>
+            <span class="product-status"><span class="status-dot live"></span>Explore</span>
+          </div>
+          <p class="product-description">Practical software that helps Kenyan organisations manage operational workflows more efficiently and consistently.</p>
+          <div class="product-actions"><a class="btn-primary" href="{% url 'kenyaworks' %}">Explore KenyaWorks</a></div>
+        </article>
       </div>
     </section>
   </main>

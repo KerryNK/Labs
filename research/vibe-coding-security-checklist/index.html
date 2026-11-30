@@ -23,7 +23,7 @@
   <nav aria-label="Main navigation">
     <a class="nav-logo" href="{% url 'home' %}" aria-label="Kōrva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Kōrva Labs" /></a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="nav-links"><li><a href="{% url 'home' %}#articles">Research &amp; articles</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
+    <ul class="nav-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#about">About</a></li><li><a href="{% url 'research' %}" aria-current="page">Research</a></li><li><a href="{% url 'articles' %}">Articles</a></li><li><a href="{% url 'products' %}">Products</a></li><li><a href="{% url 'home' %}#team">Team</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul>
   </nav>
 
   <header class="article-hero">
@@ -376,7 +376,7 @@
 
   <footer>
     <div><div class="footer-brand"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="" /><span class="footer-brand-text">Kōrva <span>Labs</span></span></div><p class="footer-tagline">Research and execution at the frontier.</p></div>
-    <div class="footer-right"><ul class="footer-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'home' %}#articles">Research &amp; articles</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul><p class="footer-copy">© 2026 Kōrva Labs</p></div>
+    <div class="footer-right"><ul class="footer-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'research' %}">Research</a></li><li><a href="{% url 'home' %}#contact">Contact</a></li></ul><p class="footer-copy">© 2026 Kōrva Labs</p></div>
   </footer>
   <script>
     const toggle = document.querySelector('.nav-toggle');
