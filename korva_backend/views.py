@@ -68,5 +68,58 @@ def home(request):
     return render(request, 'index.html', {'contact_form': form})
 
 
+@require_http_methods(['GET', 'POST'])
+def careers(request):
+    form = ContactForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        data = form.cleaned_data
+        inquiry = Inquiry.objects.create(
+            full_name=data['name'],
+            email=data['email'],
+            organisation=data['organisation'],
+            inquiry_type='career',
+            message=data['message'],
+            referral_source=data['referral_source'],
+        )
+
+        try:
+            EmailMessage(
+                subject='Korva Labs career interest',
+                body=(
+                    f"Name: {inquiry.full_name}\n"
+                    f"Email: {inquiry.email}\n"
+                    f"Area of interest: {inquiry.organisation or 'Not provided'}\n"
+                    f"How did you hear about us: {inquiry.referral_source or 'Not provided'}\n\n"
+                    f"{inquiry.message}"
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[settings.CONTACT_EMAIL],
+                reply_to=[inquiry.email],
+            ).send()
+
+            EmailMessage(
+                subject='We received your career interest',
+                body=(
+                    f"Hi {inquiry.full_name},\n\n"
+                    "Thank you for sharing your interest in Korva Labs. We are not currently hiring, but we have saved your details and will consider you first if a suitable role becomes available.\n\n"
+                    "Korva Labs"
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[inquiry.email],
+            ).send()
+        except Exception:
+            logger.exception('Could not send a Korva Labs career-interest email.')
+            messages.warning(request, 'Your career interest was saved. Email confirmation may be delayed.')
+        else:
+            messages.success(request, 'Thank you. Your career interest has been submitted.')
+
+        return redirect('careers')
+
+    if request.method == 'POST':
+        messages.error(request, 'Please check the form and provide valid details.')
+
+    return render(request, 'careers.html', {'career_form': form})
+
+
 def page_not_found(request, exception):
     return render(request, '404.html', status=404)

@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Korva Labs</title>
+  <meta name="description" content="Submit your interest in working at Korva Labs. We are not currently hiring, but interested candidates will be considered first when roles become available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <nav>
+    <a class="nav-logo" href="{% url 'home' %}" aria-label="Korva Labs home"><img src="{% static 'assets/korva_labs_logo_extracted.png' %}" alt="Korva Labs"></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}#about">About</a></li>
+      <li><a href="{% url 'research' %}">Research</a></li>
+      <li><a href="{% url 'articles' %}">Articles</a></li>
+      <li><a href="{% url 'products' %}">Products</a></li>
+      <li><a href="{% url 'careers' %}" aria-current="page">Careers</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="content-index-hero">
+      <div class="section-label" data-num="Careers">Build with us</div>
+      <h1 class="content-index-title">Your next opportunity<br><em>may start here.</em></h1>
+      <p class="content-index-intro">Korva Labs is not currently hiring, but we are always interested in meeting thoughtful builders, researchers, designers, and operators. Share your details below and we will keep your interest on file. You will be considered first when a suitable role becomes available.</p>
+    </section>
+
+    <section class="contact" style="padding-top: 2rem">
+      <div>
+        <h2 class="contact-title">Introduce<br><em>yourself.</em></h2>
+        <p class="contact-body">Tell us who you are, what you do, and the kind of work you would like to contribute to. No open role is being promised by submitting this form.</p>
+      </div>
+      <form action="{% url 'careers' %}" method="POST" class="contact-form-side">
+        {% csrf_token %}
+        {% if messages %}
+          {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+        {% endif %}
+        <p class="form-title">Career interest</p>
+        <input type="hidden" name="inquiry_type" value="career">
+        <div class="form-group">
+          <label class="form-label" for="career-name">Your name</label>
+          <input id="career-name" type="text" name="name" class="form-input" placeholder="Full name" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-email">Email address</label>
+          <input id="career-email" type="email" name="email" class="form-input" placeholder="you@example.com" maxlength="254" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-role">Area of interest</label>
+          <input id="career-role" type="text" name="organisation" class="form-input" placeholder="Engineering, design, research, operations..." maxlength="160">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-source">How did you hear about us? <span>(optional)</span></label>
+          <input id="career-source" type="text" name="referral_source" class="form-input" placeholder="Referral, search, event, social media..." maxlength="160">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-message">About you</label>
+          <textarea id="career-message" name="message" class="form-textarea" placeholder="Share your skills, experience, portfolio or CV link, and the kind of role you are interested in." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit interest</button>
+      </form>
+    </section>
+  </main>
+  <script src="{% static 'main.js' %}" defer></script>
+</body>
+</html>

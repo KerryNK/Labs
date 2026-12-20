@@ -33,6 +33,7 @@ class Inquiry(models.Model):
         ('partnership', 'Partnership'),
         ('media', 'Media / press'),
         ('general', 'General inquiry'),
+        ('career', 'Career interest'),
     ]
 
     full_name = models.CharField(max_length=120)

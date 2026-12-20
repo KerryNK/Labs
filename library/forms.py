@@ -8,6 +8,7 @@ class ContactForm(forms.Form):
         ('partnership', 'Partnership'),
         ('media', 'Media / press'),
         ('general', 'General inquiry'),
+        ('career', 'Career interest'),
     ]
 
     name = forms.CharField(max_length=120)
