@@ -32,12 +32,13 @@
       <p class="content-index-intro">Korva Labs is not currently hiring, but we are always interested in meeting thoughtful builders, researchers, designers, and operators. Share your details below and we will keep your interest on file. You will be considered first when a suitable role becomes available.</p>
     </section>
 
-    <section class="contact" style="padding-top: 2rem">
-      <div>
-        <h2 class="contact-title">Introduce<br><em>yourself.</em></h2>
-        <p class="contact-body">Tell us who you are, what you do, and the kind of work you would like to contribute to. No open role is being promised by submitting this form.</p>
+    <section class="careers-contact">
+      <div class="careers-intro">
+        <div class="section-label" data-num="Interest">Introduce yourself</div>
+        <h2 class="careers-title">Tell us what<br><em>you can bring.</em></h2>
+        <p class="careers-body">Share who you are, what you do, and the kind of work you would like to contribute to. No open role is being promised by submitting this form.</p>
       </div>
-      <form action="{% url 'careers' %}" method="POST" class="contact-form-side">
+      <form action="{% url 'careers' %}" method="POST" class="careers-form">
         {% csrf_token %}
         {% if messages %}
           {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
