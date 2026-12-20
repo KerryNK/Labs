@@ -18,7 +18,7 @@ class DocumentAdmin(admin.ModelAdmin):
 
 @admin.register(Inquiry)
 class InquiryAdmin(admin.ModelAdmin):
-    list_display = ('full_name', 'email', 'organisation', 'inquiry_type', 'created_at')
-    list_filter = ('inquiry_type', 'created_at')
-    search_fields = ('full_name', 'email', 'organisation', 'message')
+    list_display = ('full_name', 'email', 'organisation', 'location', 'inquiry_type', 'consent_given', 'created_at')
+    list_filter = ('inquiry_type', 'consent_given', 'created_at')
+    search_fields = ('full_name', 'email', 'organisation', 'location', 'portfolio_url', 'message')
     readonly_fields = ('created_at',)

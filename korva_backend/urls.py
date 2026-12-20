@@ -29,6 +29,7 @@ urlpatterns = [
     path('articles/', TemplateView.as_view(template_name='articles.html'), name='articles'),
     path('research/', TemplateView.as_view(template_name='research.html'), name='research'),
     path('careers/', views.careers, name='careers'),
+    path('careers/thank-you/', views.careers_thank_you, name='careers_thank_you'),
 ]
 
 handler404 = 'korva_backend.views.page_not_found'

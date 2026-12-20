@@ -27,45 +27,66 @@
 
   <main>
     <section class="content-index-hero">
-      <div class="section-label" data-num="Careers">Build with us</div>
-      <h1 class="content-index-title">Your next opportunity<br><em>may start here.</em></h1>
-      <p class="content-index-intro">Korva Labs is not currently hiring, but we are always interested in meeting thoughtful builders, researchers, designers, and operators. Share your details below and we will keep your interest on file. You will be considered first when a suitable role becomes available.</p>
+      <div class="section-label" data-num="Careers">Build with us.</div>
+      <h1 class="content-index-title">Build with us.</h1>
+      <p class="content-index-intro">Korva Labs is not hiring right now. We are always glad to hear from thoughtful builders, researchers, designers and operators. Tell us a little about yourself, and we will keep your details on file. When a suitable role opens, we will reach out to you first.</p>
     </section>
 
     <section class="careers-contact">
       <div class="careers-intro">
         <div class="section-label" data-num="Interest">Introduce yourself</div>
-        <h2 class="careers-title">Tell us what<br><em>you can bring.</em></h2>
-        <p class="careers-body">Share who you are, what you do, and the kind of work you would like to contribute to. No open role is being promised by submitting this form.</p>
+        <h2 class="careers-title">Introduce yourself.<br><em>Tell us what you can bring.</em></h2>
+        <p class="careers-body">Share who you are, what you do, and the work you would like to contribute to. Submitting this form does not guarantee a role.</p>
       </div>
       <form action="{% url 'careers' %}" method="POST" class="careers-form">
         {% csrf_token %}
-        {% if messages %}
-          {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+        {% for field in career_form.hidden_fields %}{{ field }}{% endfor %}
+        {% if career_form.non_field_errors %}
+          {% for error in career_form.non_field_errors %}<p role="alert">{{ error }}</p>{% endfor %}
         {% endif %}
         <p class="form-title">Career interest</p>
-        <input type="hidden" name="inquiry_type" value="career">
         <div class="form-group">
-          <label class="form-label" for="career-name">Your name</label>
-          <input id="career-name" type="text" name="name" class="form-input" placeholder="Full name" maxlength="120" required>
+          <label class="form-label" for="career-name">Full name</label>
+          <input id="career-name" type="text" name="name" class="form-input" placeholder="Full name" maxlength="120" value="{{ career_form.name.value|default:'' }}" required>
+          {{ career_form.name.errors }}
         </div>
         <div class="form-group">
           <label class="form-label" for="career-email">Email address</label>
-          <input id="career-email" type="email" name="email" class="form-input" placeholder="you@example.com" maxlength="254" required>
+          <input id="career-email" type="email" name="email" class="form-input" placeholder="you@example.com" maxlength="254" value="{{ career_form.email.value|default:'' }}" required>
+          {{ career_form.email.errors }}
         </div>
         <div class="form-group">
           <label class="form-label" for="career-role">Area of interest</label>
-          <input id="career-role" type="text" name="organisation" class="form-input" placeholder="Engineering, design, research, operations..." maxlength="160">
+          <input id="career-role" type="text" name="organisation" class="form-input" placeholder="Engineering, design, research, operations..." maxlength="160" value="{{ career_form.organisation.value|default:'' }}" required>
+          {{ career_form.organisation.errors }}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-location">Where are you based? <span>(optional)</span></label>
+          <input id="career-location" type="text" name="location" class="form-input" placeholder="City and country" maxlength="160" value="{{ career_form.location.value|default:'' }}">
+          {{ career_form.location.errors }}
         </div>
         <div class="form-group">
           <label class="form-label" for="career-source">How did you hear about us? <span>(optional)</span></label>
-          <input id="career-source" type="text" name="referral_source" class="form-input" placeholder="Referral, search, event, social media..." maxlength="160">
+          <input id="career-source" type="text" name="referral_source" class="form-input" placeholder="Referral, search, event, social media..." maxlength="160" value="{{ career_form.referral_source.value|default:'' }}">
+          {{ career_form.referral_source.errors }}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="career-portfolio">Portfolio or CV link <span>(optional)</span></label>
+          <input id="career-portfolio" type="url" name="portfolio_url" class="form-input" placeholder="https://" maxlength="500" value="{{ career_form.portfolio_url.value|default:'' }}">
+          {{ career_form.portfolio_url.errors }}
         </div>
         <div class="form-group">
           <label class="form-label" for="career-message">About you</label>
-          <textarea id="career-message" name="message" class="form-textarea" placeholder="Share your skills, experience, portfolio or CV link, and the kind of role you are interested in." required></textarea>
+          <textarea id="career-message" name="message" class="form-textarea" maxlength="10000" placeholder="Share your skills, experience, and the kind of role you are interested in." required>{{ career_form.message.value|default:'' }}</textarea>
+          {{ career_form.message.errors }}
         </div>
-        <button type="submit" class="form-submit">Submit interest</button>
+        <label class="career-consent" for="career-consent">
+          <input id="career-consent" type="checkbox" name="consent" required {% if career_form.consent.value %}checked{% endif %}>
+          <span>I agree to Korva Labs keeping my details on file for future opportunities.</span>
+        </label>
+        {{ career_form.consent.errors }}
+        <button type="submit" class="form-submit">Send my interest</button>
+        <p class="career-privacy">We use your details only to contact you about opportunities at Korva Labs, and you can ask us to delete them at any time.</p>
       </form>
     </section>
   </main>
